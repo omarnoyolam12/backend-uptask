@@ -8,4 +8,5 @@ export const envs = {
     MONGO_DBNAME: env.get('MONGO_DBNAME').required().asString(),
     JWT_SECRET: env.get('JWT_SECRET').required().asString(),
     EMAIL_API_KEY: env.get('EMAIL_API_KEY').required().asString(),
-}
+    FRONTEND_URL: env.get('FRONTEND_URL').required().asString().replace(/\/+$/, ''),
+};

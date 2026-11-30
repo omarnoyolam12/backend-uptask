@@ -19,6 +19,7 @@ async function main() {
     const server = new Server({
         port: envs.PORT,
         routes: AppRoutes.routes,
+        allowedOrigins: [envs.FRONTEND_URL],
     });
     
     server.start();

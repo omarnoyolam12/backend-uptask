@@ -1,10 +1,9 @@
 import { UserRepository, ConfirmationCodeRepository } from "../../repositories";
 import { ConfirmAccountDto } from "../../dtos/auth/confirm-account.dto";
-import { UserEntity } from "../../entities/users";
 import { CustomError } from "../../errors/custom.error";
 
 export interface ConfirmAccountUseCase {
-    execute(confirmAccountDto: ConfirmAccountDto): Promise<UserEntity>;
+    execute(confirmAccountDto: ConfirmAccountDto): Promise<void>;
 }
 
 export class ConfirmAccount implements ConfirmAccountUseCase {
@@ -14,7 +13,7 @@ export class ConfirmAccount implements ConfirmAccountUseCase {
         private readonly confirmationCodeRepository: ConfirmationCodeRepository
     ){}
     
-    async execute(confirmAccountDto: ConfirmAccountDto): Promise<UserEntity> {
+    async execute(confirmAccountDto: ConfirmAccountDto): Promise<void> {
         const user = await this.userRepository.findByEmail(confirmAccountDto.email);
         if (!user) {
             throw CustomError.notFound("Usuario no encontrado");
@@ -33,10 +32,8 @@ export class ConfirmAccount implements ConfirmAccountUseCase {
             throw CustomError.badRequest("El código de confirmación ha expirado");
         }
 
-        const confirmedUser = await this.userRepository.markAsConfirmed(user.id);
+        await this.userRepository.markAsConfirmed(user.id);
         await this.confirmationCodeRepository.deleteByUser(user.id);
-
-        return confirmedUser;
     }
 
 }
