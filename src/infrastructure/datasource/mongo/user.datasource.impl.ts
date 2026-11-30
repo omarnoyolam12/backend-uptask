@@ -102,7 +102,7 @@ export class UserMongoDatasourceImpl implements UserDatasource {
         const updatedUser = await UserModel.findByIdAndUpdate(
             dto.id,
             { $set: dto.values },
-            { new: true }
+            { returnDocument: 'after' }
         ).lean();
 
         if (!updatedUser) {
@@ -135,7 +135,7 @@ export class UserMongoDatasourceImpl implements UserDatasource {
         const user = await UserModel.findByIdAndUpdate(
             id,
             { $set: { isConfirmed: true } },
-            { new: true }
+            { returnDocument: 'after' }
         ).lean();
 
         if (!user) {

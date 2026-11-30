@@ -1,13 +1,12 @@
-import { UserRepository, RefreshTokenRepository } from "../../repositories";
-import { RefreshTokenGenerator, TokenSigner } from "../../adapters";
-import { RefreshSessionDto } from "../../dtos/auth/refresh-session.dto";
-import { UserEntity } from "../../entities/users";
-import { CustomError } from "../../errors/custom.error";
+import { UserRepository, RefreshTokenRepository } from '../../repositories';
+import { RefreshTokenGenerator, TokenSigner } from '../../adapters';
+import { RefreshSessionDto } from '../../dtos/auth/refresh-session.dto';
+import { UserEntity } from '../../entities/users';
+import { CustomError } from '../../errors/custom.error';
 
 export interface RefreshSessionResult {
     accessToken: string;
     refreshToken: string;
-    user: UserEntity;
 }
 
 export interface RefreshSessionUseCase {
@@ -29,12 +28,12 @@ export class RefreshSession implements RefreshSessionUseCase {
         const storedToken = await this.refreshTokenRepository.findByHash(tokenHash);
 
         if (!storedToken) {
-            throw CustomError.unauthorized("Refresh token inválido");
+            throw CustomError.unauthorized('Refresh token inválido');
         }
 
         if (storedToken.expiresAt <= new Date()) {
             await this.refreshTokenRepository.deleteByHash(tokenHash);
-            throw CustomError.unauthorized("Refresh token expirado");
+            throw CustomError.unauthorized('Refresh token expirado');
         }
 
         let user: UserEntity;
@@ -43,14 +42,14 @@ export class RefreshSession implements RefreshSessionUseCase {
         } catch (error) {
             if (error instanceof CustomError && error.statusCode === 404) {
                 await this.refreshTokenRepository.deleteByHash(tokenHash);
-                throw CustomError.unauthorized("Sesión inválida");
+                throw CustomError.unauthorized('Sesión inválida');
             }
             throw error;
         }
 
         if (!user.isConfirmed) {
             await this.refreshTokenRepository.deleteByHash(tokenHash);
-            throw CustomError.forbidden("La cuenta no está confirmada");
+            throw CustomError.forbidden('La cuenta no está confirmada');
         }
 
         const accessToken = await this.tokenSigner.sign({ userId: user.id });
@@ -66,7 +65,6 @@ export class RefreshSession implements RefreshSessionUseCase {
         return {
             accessToken,
             refreshToken: newRefreshToken,
-            user,
         };
     }
 }

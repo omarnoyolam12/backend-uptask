@@ -35,7 +35,7 @@ export class AuthRoutes {
 
         router.post('/register', authController.register);
         router.post('/confirm-account', authController.confirmAccount);
-        router.post('/resend-confimation', authController.resendConfirmation);
+        router.post('/resend-confirmation', authController.resendConfirmation);
         router.post('/login', authController.login);
         router.post('/refresh', authController.refreshSession);
         router.post('/logout', authController.logout);

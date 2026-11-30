@@ -1,4 +1,4 @@
-import { buildOtpEmailLayout } from './otp-email.layout';
+import { buildOtpEmailLayout } from '../layout/otp-email.layout';
 
 export interface ResendConfirmationCodeTemplateOptions {
     name: string;

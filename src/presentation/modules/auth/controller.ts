@@ -67,11 +67,10 @@ export class AuthController {
             this.confirmationCodeRepository
         )
             .execute(confirmAccountDto!)
-            .then(user => res.json({
+            .then(() => res.json({
                 success: true,
                 status: 200,
                 message: "Cuenta confirmada exitosamente",
-                data: user
             }))
             .catch(error => handleError(res, error));
     }
@@ -86,11 +85,10 @@ export class AuthController {
             this.emailSender
         )
             .execute(resendConfirmationDto!)
-            .then(user => res.json({
+            .then(() => res.json({
                 success: true,
                 status: 200,
                 message: "Código de confirmación reenviado exitosamente",
-                data: user
             }))
             .catch(error => handleError(res, error));
     }
@@ -132,13 +130,13 @@ export class AuthController {
             this.refreshTokenGenerator,
         )
             .execute(refreshSessionDto!)
-            .then(({ refreshToken, accessToken, user }) => {
+            .then(({ refreshToken, accessToken }) => {
                 res.cookie(REFRESH_TOKEN_COOKIE_NAME, refreshToken, refreshTokenCookieOptions);
                 return res.status(200).json({
                     success: true,
                     status: 200,
                     message: "Sesión actualizada exitosamente",
-                    data: { accessToken, user },
+                    data: { accessToken },
                 });
             })
             .catch(error => handleError(res, error));
