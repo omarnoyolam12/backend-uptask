@@ -10,7 +10,9 @@ describe('MongoDatabase', () => {
     });
 
     it('should connect to MongoDB and register connection event listeners', async () => {
-        const onSpy = jest.spyOn(mongoose.connection, 'on').mockImplementation(() => mongoose.connection);
+        const onSpy = jest
+            .spyOn(mongoose.connection, 'on')
+            .mockImplementation(() => mongoose.connection);
         const connectSpy = jest.spyOn(mongoose, 'connect').mockResolvedValue({
             connection: { host: 'localhost', port: 27017 },
         } as unknown as typeof mongoose);
@@ -30,9 +32,15 @@ describe('MongoDatabase', () => {
             autoIndex: true,
         });
 
-        const errorHandler = onSpy.mock.calls.find((call) => call[0] === 'error')?.[1] as (err: Error) => void;
-        const disconnectedHandler = onSpy.mock.calls.find((call) => call[0] === 'disconnected')?.[1] as () => void;
-        const reconnectedHandler = onSpy.mock.calls.find((call) => call[0] === 'reconnected')?.[1] as () => void;
+        const errorHandler = onSpy.mock.calls.find((call) => call[0] === 'error')?.[1] as (
+            err: Error,
+        ) => void;
+        const disconnectedHandler = onSpy.mock.calls.find(
+            (call) => call[0] === 'disconnected',
+        )?.[1] as () => void;
+        const reconnectedHandler = onSpy.mock.calls.find(
+            (call) => call[0] === 'reconnected',
+        )?.[1] as () => void;
 
         errorHandler(new Error('socket fail'));
         disconnectedHandler();

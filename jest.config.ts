@@ -29,11 +29,7 @@ const config: Config = {
     testTimeout: 30000,
     clearMocks: true,
     restoreMocks: true,
-    collectCoverageFrom: [
-        'src/**/*.ts',
-        '!src/app.ts',
-        '!src/**/index.ts',
-    ],
+    collectCoverageFrom: ['src/**/*.ts', '!src/app.ts', '!src/**/index.ts'],
     coverageDirectory: 'coverage',
 };
 

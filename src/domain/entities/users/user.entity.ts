@@ -37,7 +37,8 @@ export class UserEntity {
         if (!name) throw CustomError.internalServer('El nombre es requerido');
         if (!username) throw CustomError.internalServer('El nombre de usuario es querido');
         if (!email) throw CustomError.internalServer('El email es requerido');
-        if (isConfirmed === undefined) throw CustomError.internalServer('La confirmación de la cuenta es necesaria');
+        if (isConfirmed === undefined)
+            throw CustomError.internalServer('La confirmación de la cuenta es necesaria');
         if (!createdAt) throw CustomError.internalServer('La fecha de creación es necesaria');
 
         return new UserEntity({
@@ -47,7 +48,7 @@ export class UserEntity {
             email,
             isConfirmed: Boolean(isConfirmed),
             createdAt: createdAt instanceof Date ? createdAt : new Date(createdAt),
-            avatarUrl: avatarUrl
+            avatarUrl: avatarUrl,
         });
     }
 }

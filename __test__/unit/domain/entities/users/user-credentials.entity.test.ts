@@ -22,10 +22,26 @@ describe('UserCredentialsEntity', () => {
     });
 
     it.each([
-        ['missing id', { password: 'p', email: 'e@e.com', isConfirmed: true }, 'El ID de usuario es requerido'],
-        ['missing password', { id: '1', email: 'e@e.com', isConfirmed: true }, 'La contraseña es requerida'],
-        ['missing email', { id: '1', password: 'p', isConfirmed: true }, 'El email del usuario es requerido'],
-        ['missing isConfirmed', { id: '1', password: 'p', email: 'e@e.com' }, 'El estado de confirmación es requerido'],
+        [
+            'missing id',
+            { password: 'p', email: 'e@e.com', isConfirmed: true },
+            'El ID de usuario es requerido',
+        ],
+        [
+            'missing password',
+            { id: '1', email: 'e@e.com', isConfirmed: true },
+            'La contraseña es requerida',
+        ],
+        [
+            'missing email',
+            { id: '1', password: 'p', isConfirmed: true },
+            'El email del usuario es requerido',
+        ],
+        [
+            'missing isConfirmed',
+            { id: '1', password: 'p', email: 'e@e.com' },
+            'El estado de confirmación es requerido',
+        ],
     ])('should throw CustomError.internalServer when %s', (_label, input, expectedMessage) => {
         try {
             UserCredentialsEntity.fromObject(input);

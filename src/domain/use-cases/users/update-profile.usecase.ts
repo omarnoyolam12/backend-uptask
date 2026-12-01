@@ -1,9 +1,8 @@
-import { UserRepository } from "../../repositories";
-import { PasswordHasher } from "../../adapters";
-import { UpdateProfileDto } from "../../dtos/users";
-import { UserEntity } from "../../entities/users";
-import { CustomError } from "../../errors/custom.error";
-
+import { UserRepository } from '../../repositories';
+import { PasswordHasher } from '../../adapters';
+import { UpdateProfileDto } from '../../dtos/users';
+import { UserEntity } from '../../entities/users';
+import { CustomError } from '../../errors/custom.error';
 
 export interface UpdateProfileUseCase {
     execute(updateProfileDto: UpdateProfileDto): Promise<UserEntity>;
@@ -20,7 +19,10 @@ export class UpdateProfile implements UpdateProfileUseCase {
 
         if (values.email) {
             const credentials = await this.userRepository.getCredentialsById(id);
-            const isValidPassword = await this.passwordHasher.compare(currentPassword!, credentials.password);
+            const isValidPassword = await this.passwordHasher.compare(
+                currentPassword!,
+                credentials.password,
+            );
 
             if (!isValidPassword) {
                 throw CustomError.unauthorized('Credenciales inválidas');

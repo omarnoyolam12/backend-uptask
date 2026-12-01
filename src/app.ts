@@ -1,14 +1,13 @@
-import { Server } from "./presentation/server";
-import { envs } from "./config/envs";
-import { MongoDatabase } from "./data/mongo/mongo.database";
-import { AppRoutes } from "./presentation/routes";
+import { Server } from './presentation/server';
+import { envs } from './config/envs';
+import { MongoDatabase } from './data/mongo/mongo.database';
+import { AppRoutes } from './presentation/routes';
 
 (() => {
     main();
 })();
 
 async function main() {
-    
     // *Conectar a la base de datos
     await MongoDatabase.connect({
         mongoUrl: envs.MONGO_URL,
@@ -21,7 +20,6 @@ async function main() {
         routes: AppRoutes.routes,
         allowedOrigins: [envs.FRONTEND_URL],
     });
-    
-    server.start();
 
+    server.start();
 }

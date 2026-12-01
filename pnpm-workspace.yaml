@@ -1,4 +1,4 @@
 allowBuilds:
-  '@parcel/watcher': false
-  esbuild: true
-  mongodb-memory-server: true
+    '@parcel/watcher': false
+    esbuild: true
+    mongodb-memory-server: true

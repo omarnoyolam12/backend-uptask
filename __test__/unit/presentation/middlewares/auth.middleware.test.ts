@@ -47,7 +47,9 @@ describe('AuthMiddleware', () => {
         const signer = createMockTokenSigner();
         signer.verify.mockResolvedValue(null);
         const middleware = new AuthMiddleware(signer);
-        const req = { header: jest.fn().mockReturnValue('Bearer invalid-token') } as unknown as Request;
+        const req = {
+            header: jest.fn().mockReturnValue('Bearer invalid-token'),
+        } as unknown as Request;
         const res = createMockRes();
         const next = jest.fn() as NextFunction;
 
@@ -62,7 +64,9 @@ describe('AuthMiddleware', () => {
         const signer = createMockTokenSigner();
         signer.verify.mockResolvedValue({ userId: 'user-123' });
         const middleware = new AuthMiddleware(signer);
-        const req = { header: jest.fn().mockReturnValue('Bearer valid-token') } as unknown as Request;
+        const req = {
+            header: jest.fn().mockReturnValue('Bearer valid-token'),
+        } as unknown as Request;
         const res = createMockRes();
         const next = jest.fn() as NextFunction;
 
@@ -77,7 +81,9 @@ describe('AuthMiddleware', () => {
         signer.verify.mockRejectedValue(new Error('Signer failure'));
         jest.spyOn(console, 'error').mockImplementation(() => {});
         const middleware = new AuthMiddleware(signer);
-        const req = { header: jest.fn().mockReturnValue('Bearer valid-token') } as unknown as Request;
+        const req = {
+            header: jest.fn().mockReturnValue('Bearer valid-token'),
+        } as unknown as Request;
         const res = createMockRes();
         const next = jest.fn() as NextFunction;
 

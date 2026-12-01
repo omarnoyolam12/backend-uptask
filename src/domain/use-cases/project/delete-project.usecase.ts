@@ -30,7 +30,10 @@ export class DeleteProject implements DeleteProjectUseCase {
         }
 
         const credentials = await this.userRepository.getCredentialsById(dto.requesterId);
-        const isValidPassword = await this.passwordHasher.compare(dto.password, credentials.password);
+        const isValidPassword = await this.passwordHasher.compare(
+            dto.password,
+            credentials.password,
+        );
 
         if (!isValidPassword) {
             throw CustomError.forbidden('Contraseña incorrecta');

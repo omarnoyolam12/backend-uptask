@@ -40,9 +40,17 @@ describe('RefreshTokenEntity', () => {
 
     it.each([
         ['missing id', { userId: 'u1', token: 'tok', expiresAt }, 'El id es requerido'],
-        ['missing userId', { id: 'rt1', token: 'tok', expiresAt }, 'El id del usuario es requerido'],
+        [
+            'missing userId',
+            { id: 'rt1', token: 'tok', expiresAt },
+            'El id del usuario es requerido',
+        ],
         ['missing token', { id: 'rt1', userId: 'u1', expiresAt }, 'El token es requerido'],
-        ['missing expiresAt', { id: 'rt1', userId: 'u1', token: 'tok' }, 'La fecha de expiración es requerida'],
+        [
+            'missing expiresAt',
+            { id: 'rt1', userId: 'u1', token: 'tok' },
+            'La fecha de expiración es requerida',
+        ],
     ])('should throw CustomError.internalServer when %s', (_label, input, expectedMessage) => {
         try {
             RefreshTokenEntity.fromObject(input);

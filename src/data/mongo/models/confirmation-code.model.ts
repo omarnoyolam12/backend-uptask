@@ -33,5 +33,8 @@ const confirmationCodeSchema = new Schema<IConfirmationCode>(
 
 confirmationCodeSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-export const ConfirmationCodeModel = model<IConfirmationCode>('ConfirmationCode', confirmationCodeSchema);
+export const ConfirmationCodeModel = model<IConfirmationCode>(
+    'ConfirmationCode',
+    confirmationCodeSchema,
+);
 export type ConfirmationCodeDocument = HydratedDocument<IConfirmationCode>;

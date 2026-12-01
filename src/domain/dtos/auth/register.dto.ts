@@ -13,7 +13,10 @@ const registerSchema = z.object({
         .toLowerCase()
         .min(3, 'El nombre de usuario debe tener al menos 3 caracteres')
         .max(20, 'El nombre de usuario no puede exceder los 20 caracteres')
-        .regex(/^[a-z0-9_]+$/, 'El nombre de usuario solo puede contener letras, números y guiones bajos'),
+        .regex(
+            /^[a-z0-9_]+$/,
+            'El nombre de usuario solo puede contener letras, números y guiones bajos',
+        ),
     email: normalizedEmailSchema,
     password: z
         .string({ error: 'La contraseña es requerida' })

@@ -37,10 +37,26 @@ describe('UpdateProjectDto', () => {
     });
 
     it.each([
-        ['missing id', { requesterId: 'r1', values: { name: 'A' } }, 'El ID del proyecto es requerido'],
-        ['missing requesterId', { id: 'p1', values: { name: 'A' } }, 'El ID del usuario es requerido'],
-        ['empty name', { id: 'p1', requesterId: 'r1', values: { name: '  ' } }, 'El nombre del proyecto no puede estar vacío'],
-        ['empty client', { id: 'p1', requesterId: 'r1', values: { client: '' } }, 'El cliente no puede estar vacío'],
+        [
+            'missing id',
+            { requesterId: 'r1', values: { name: 'A' } },
+            'El ID del proyecto es requerido',
+        ],
+        [
+            'missing requesterId',
+            { id: 'p1', values: { name: 'A' } },
+            'El ID del usuario es requerido',
+        ],
+        [
+            'empty name',
+            { id: 'p1', requesterId: 'r1', values: { name: '  ' } },
+            'El nombre del proyecto no puede estar vacío',
+        ],
+        [
+            'empty client',
+            { id: 'p1', requesterId: 'r1', values: { client: '' } },
+            'El cliente no puede estar vacío',
+        ],
     ])('should fail for %s', (_label, input, expectedError) => {
         const [error, dto] = UpdateProjectDto.create(input);
         expect(error).toBe(expectedError);

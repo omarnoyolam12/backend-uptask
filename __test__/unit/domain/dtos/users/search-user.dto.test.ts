@@ -33,7 +33,11 @@ describe('SearchUserDto', () => {
     it.each([
         ['missing requesterId', { query: 'omar' }, 'El ID del solicitante es requerido'],
         ['missing query', { requesterId: 'req-1' }, 'El término de búsqueda es requerido'],
-        ['blank query', { requesterId: 'req-1', query: '   ' }, 'El término de búsqueda es requerido'],
+        [
+            'blank query',
+            { requesterId: 'req-1', query: '   ' },
+            'El término de búsqueda es requerido',
+        ],
     ])('should fail for %s', (_label, input, expectedError) => {
         const [error, dto] = SearchUserDto.create(input);
         expect(error).toBe(expectedError);

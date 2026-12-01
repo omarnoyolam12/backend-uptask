@@ -13,7 +13,10 @@ const createUserSchema = z.object({
         .toLowerCase()
         .min(3, 'El nombre de usuario debe tener al menos 3 caracteres')
         .max(30, 'El nombre de usuario no puede exceder los 30 caracteres')
-        .regex(/^[a-z0-9_]+$/, 'El nombre de usuario solo puede contener letras, números y guiones bajos'),
+        .regex(
+            /^[a-z0-9_]+$/,
+            'El nombre de usuario solo puede contener letras, números y guiones bajos',
+        ),
     password: z
         .string({ error: 'La contraseña es requerida' })
         .min(8, 'La contraseña debe tener al menos 8 caracteres')

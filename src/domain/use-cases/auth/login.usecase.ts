@@ -1,8 +1,8 @@
-import { UserRepository, RefreshTokenRepository } from "../../repositories";
-import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from "../../adapters";
-import { LoginDto } from "../../dtos/auth";
-import { UserEntity } from "../../entities/users";
-import { CustomError } from "../../errors/custom.error";
+import { UserRepository, RefreshTokenRepository } from '../../repositories';
+import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from '../../adapters';
+import { LoginDto } from '../../dtos/auth';
+import { UserEntity } from '../../entities/users';
+import { CustomError } from '../../errors/custom.error';
 
 export interface LoginResult {
     accessToken: string;
@@ -28,7 +28,7 @@ export class Login implements LoginUseCase {
     async execute(loginDto: LoginDto): Promise<LoginResult> {
         const credentials = await this.userRepository.getCredentialsByEmail(loginDto.email);
         if (!credentials) {
-            throw CustomError.unauthorized("Credenciales incorrectas");
+            throw CustomError.unauthorized('Credenciales incorrectas');
         }
 
         const isValidPassword = await this.passwordHasher.compare(
@@ -36,11 +36,11 @@ export class Login implements LoginUseCase {
             credentials.password,
         );
         if (!isValidPassword) {
-            throw CustomError.unauthorized("Credenciales incorrectas");
+            throw CustomError.unauthorized('Credenciales incorrectas');
         }
 
         if (!credentials.isConfirmed) {
-            throw CustomError.forbidden("La cuenta no está confirmada");
+            throw CustomError.forbidden('La cuenta no está confirmada');
         }
 
         const user = await this.userRepository.getById(credentials.id);

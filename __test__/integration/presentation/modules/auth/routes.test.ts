@@ -104,9 +104,7 @@ describe('AuthRoutes Integration (/api/auth)', () => {
         expect(reusedRes.status).toBe(401);
 
         // 7. Logout revokes current refresh token and clears cookie
-        const logoutRes = await request(app)
-            .post('/api/auth/logout')
-            .set('Cookie', rotatedCookie!);
+        const logoutRes = await request(app).post('/api/auth/logout').set('Cookie', rotatedCookie!);
         expect(logoutRes.status).toBe(200);
         expect(logoutRes.body.message).toBe('Sesión cerrada exitosamente');
 

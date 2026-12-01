@@ -5,7 +5,11 @@ import {
     disconnectTestMongo,
 } from '../../../../helpers/mongo-memory';
 import { UserMongoDatasourceImpl } from '../../../../../src/infrastructure/datasource/mongo/user.datasource.impl';
-import { CreateUserDto, SearchUserDto, UpdateProfileDto } from '../../../../../src/domain/dtos/users';
+import {
+    CreateUserDto,
+    SearchUserDto,
+    UpdateProfileDto,
+} from '../../../../../src/domain/dtos/users';
 import {
     UserCredentialsEntity,
     UserEntity,

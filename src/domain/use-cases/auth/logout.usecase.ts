@@ -1,6 +1,6 @@
-import { RefreshTokenRepository } from "../../repositories";
-import { RefreshTokenGenerator } from "../../adapters";
-import { LogoutDto } from "../../dtos/auth/logout.dto";
+import { RefreshTokenRepository } from '../../repositories';
+import { RefreshTokenGenerator } from '../../adapters';
+import { LogoutDto } from '../../dtos/auth/logout.dto';
 
 export interface LogoutUseCase {
     execute(logoutDto: LogoutDto): Promise<void>;

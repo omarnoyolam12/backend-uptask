@@ -9,14 +9,8 @@ const createProjectSchema = z.object({
         .string({ error: 'El nombre del proyecto es requerido' })
         .trim()
         .min(1, 'El nombre del proyecto es requerido'),
-    client: z
-        .string({ error: 'El cliente es requerido' })
-        .trim()
-        .min(1, 'El cliente es requerido'),
-    description: z
-        .string({ error: 'La descripción debe ser un texto válido' })
-        .trim()
-        .optional(),
+    client: z.string({ error: 'El cliente es requerido' }).trim().min(1, 'El cliente es requerido'),
+    description: z.string({ error: 'La descripción debe ser un texto válido' }).trim().optional(),
 });
 
 export class CreateProjectDto {

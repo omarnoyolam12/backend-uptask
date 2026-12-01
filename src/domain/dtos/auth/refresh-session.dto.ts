@@ -8,9 +8,7 @@ const refreshSessionSchema = z.object({
 });
 
 export class RefreshSessionDto {
-    private constructor(
-        public readonly refreshToken: string,
-    ) {}
+    private constructor(public readonly refreshToken: string) {}
 
     static create(props: Record<string, unknown>): [string?, RefreshSessionDto?] {
         const result = refreshSessionSchema.safeParse(props);

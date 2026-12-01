@@ -6,9 +6,7 @@ const resendConfirmationSchema = z.object({
 });
 
 export class ResendConfirmationDto {
-    private constructor(
-        public readonly email: string,
-    ) {}
+    private constructor(public readonly email: string) {}
 
     static create(props: Record<string, unknown>): [string?, ResendConfirmationDto?] {
         const result = resendConfirmationSchema.safeParse(props);

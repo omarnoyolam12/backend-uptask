@@ -40,9 +40,17 @@ describe('ConfirmationCodeEntity', () => {
 
     it.each([
         ['missing id', { userId: 'u1', code: '123456', expiresAt }, 'El id es requerido'],
-        ['missing userId', { id: 'c1', code: '123456', expiresAt }, 'El id del usuario es requerido'],
+        [
+            'missing userId',
+            { id: 'c1', code: '123456', expiresAt },
+            'El id del usuario es requerido',
+        ],
         ['missing code', { id: 'c1', userId: 'u1', expiresAt }, 'El código es requerido'],
-        ['missing expiresAt', { id: 'c1', userId: 'u1', code: '123456' }, 'La fecha de expiración es requerida'],
+        [
+            'missing expiresAt',
+            { id: 'c1', userId: 'u1', code: '123456' },
+            'La fecha de expiración es requerida',
+        ],
     ])('should throw CustomError.internalServer when %s', (_label, input, expectedMessage) => {
         try {
             ConfirmationCodeEntity.fromObject(input);

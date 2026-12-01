@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 
-const mockEmailsSend = jest.fn<(payload: unknown) => Promise<{ error: { message: string } | null }>>();
+const mockEmailsSend =
+    jest.fn<(payload: unknown) => Promise<{ error: { message: string } | null }>>();
 
 jest.unstable_mockModule('resend', () => ({
     Resend: jest.fn().mockImplementation(() => ({
@@ -10,9 +11,8 @@ jest.unstable_mockModule('resend', () => ({
     })),
 }));
 
-const { ResendEmailSender } = await import(
-    '../../../../src/infrastructure/adapters/resend-email-sender.adapter'
-);
+const { ResendEmailSender } =
+    await import('../../../../src/infrastructure/adapters/resend-email-sender.adapter');
 
 describe('ResendEmailSender', () => {
     beforeEach(() => {

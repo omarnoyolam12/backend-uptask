@@ -27,7 +27,8 @@ export class UserCredentialsEntity {
         if (!userId) throw CustomError.internalServer('El ID de usuario es requerido');
         if (!password) throw CustomError.internalServer('La contraseña es requerida');
         if (!email) throw CustomError.internalServer('El email del usuario es requerido');
-        if (isConfirmed === undefined) throw CustomError.internalServer('El estado de confirmación es requerido');
+        if (isConfirmed === undefined)
+            throw CustomError.internalServer('El estado de confirmación es requerido');
 
         return new UserCredentialsEntity({
             id: userId,

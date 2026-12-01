@@ -61,34 +61,53 @@ describe('ProjectsController', () => {
         const { controller } = setup();
 
         const resCreate = createMockRes();
-        controller.createProject({ userId: 'manager-1', body: {} } as unknown as Request, resCreate);
+        controller.createProject(
+            { userId: 'manager-1', body: {} } as unknown as Request,
+            resCreate,
+        );
         expect(resCreate.status).toHaveBeenCalledWith(400);
         expect(resCreate.json).toHaveBeenCalledWith({ error: expect.any(String) });
 
         const resUpdate = createMockRes();
         controller.updateProject(
-            { params: { projectId: 'project-1' }, userId: 'manager-1', body: {} } as unknown as Request,
+            {
+                params: { projectId: 'project-1' },
+                userId: 'manager-1',
+                body: {},
+            } as unknown as Request,
             resUpdate,
         );
         expect(resUpdate.status).toHaveBeenCalledWith(400);
 
         const resDelete = createMockRes();
         controller.deleteProject(
-            { params: { projectId: 'project-1' }, userId: 'manager-1', body: {} } as unknown as Request,
+            {
+                params: { projectId: 'project-1' },
+                userId: 'manager-1',
+                body: {},
+            } as unknown as Request,
             resDelete,
         );
         expect(resDelete.status).toHaveBeenCalledWith(400);
 
         const resAdd = createMockRes();
         controller.addCollaborator(
-            { params: { projectId: 'project-1' }, userId: 'manager-1', body: {} } as unknown as Request,
+            {
+                params: { projectId: 'project-1' },
+                userId: 'manager-1',
+                body: {},
+            } as unknown as Request,
             resAdd,
         );
         expect(resAdd.status).toHaveBeenCalledWith(400);
 
         const resRemove = createMockRes();
         controller.removeCollaborator(
-            { params: { projectId: 'project-1' }, userId: 'manager-1', body: {} } as unknown as Request,
+            {
+                params: { projectId: 'project-1' },
+                userId: 'manager-1',
+                body: {},
+            } as unknown as Request,
             resRemove,
         );
         expect(resRemove.status).toHaveBeenCalledWith(400);
@@ -215,7 +234,9 @@ describe('ProjectsController', () => {
         const updated = makeProjectEntity({ managerId: 'manager-1', collaboratorIds: ['user-2'] });
 
         projectRepository.getById.mockResolvedValue(project);
-        userRepository.getById.mockResolvedValue(makeUserEntity({ id: 'user-2', isConfirmed: true }));
+        userRepository.getById.mockResolvedValue(
+            makeUserEntity({ id: 'user-2', isConfirmed: true }),
+        );
         projectRepository.addCollaborator.mockResolvedValue(updated);
 
         const res = createMockRes();

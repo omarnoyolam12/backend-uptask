@@ -63,12 +63,36 @@ describe('ProjectEntity', () => {
     });
 
     it.each([
-        ['missing id', { name: 'P', client: 'C', manager: 'm', createdAt, updatedAt }, 'El id es requerido'],
-        ['missing name', { id: 'p', client: 'C', manager: 'm', createdAt, updatedAt }, 'El nombre del proyecto es requerido'],
-        ['missing client', { id: 'p', name: 'P', manager: 'm', createdAt, updatedAt }, 'El cliente es requerido'],
-        ['missing manager', { id: 'p', name: 'P', client: 'C', createdAt, updatedAt }, 'El id del manager es requerido'],
-        ['missing createdAt', { id: 'p', name: 'P', client: 'C', manager: 'm', updatedAt }, 'La fecha de creación es requerida'],
-        ['missing updatedAt', { id: 'p', name: 'P', client: 'C', manager: 'm', createdAt }, 'La fecha de actualización es requerida'],
+        [
+            'missing id',
+            { name: 'P', client: 'C', manager: 'm', createdAt, updatedAt },
+            'El id es requerido',
+        ],
+        [
+            'missing name',
+            { id: 'p', client: 'C', manager: 'm', createdAt, updatedAt },
+            'El nombre del proyecto es requerido',
+        ],
+        [
+            'missing client',
+            { id: 'p', name: 'P', manager: 'm', createdAt, updatedAt },
+            'El cliente es requerido',
+        ],
+        [
+            'missing manager',
+            { id: 'p', name: 'P', client: 'C', createdAt, updatedAt },
+            'El id del manager es requerido',
+        ],
+        [
+            'missing createdAt',
+            { id: 'p', name: 'P', client: 'C', manager: 'm', updatedAt },
+            'La fecha de creación es requerida',
+        ],
+        [
+            'missing updatedAt',
+            { id: 'p', name: 'P', client: 'C', manager: 'm', createdAt },
+            'La fecha de actualización es requerida',
+        ],
     ])('should throw CustomError.internalServer when %s', (_label, input, expectedMessage) => {
         try {
             ProjectEntity.fromObject(input);

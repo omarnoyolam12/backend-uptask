@@ -21,7 +21,11 @@ describe('DeleteProjectDto', () => {
         ['missing id', { requesterId: 'r1', password: 'p' }, 'El ID del proyecto es requerido'],
         ['missing requesterId', { id: 'p1', password: 'p' }, 'El ID del usuario es requerido'],
         ['missing password', { id: 'p1', requesterId: 'r1' }, 'La contraseña es requerida'],
-        ['empty password', { id: 'p1', requesterId: 'r1', password: '' }, 'La contraseña es requerida'],
+        [
+            'empty password',
+            { id: 'p1', requesterId: 'r1', password: '' },
+            'La contraseña es requerida',
+        ],
     ])('should fail for %s', (_label, input, expectedError) => {
         const [error, dto] = DeleteProjectDto.create(input);
         expect(error).toBe(expectedError);

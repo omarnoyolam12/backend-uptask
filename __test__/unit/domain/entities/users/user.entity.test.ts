@@ -46,12 +46,36 @@ describe('UserEntity', () => {
     });
 
     it.each([
-        ['missing id', { name: 'O', username: 'o', email: 'o@e.com', isConfirmed: true, createdAt }, 'El id es requerido'],
-        ['missing name', { id: '1', username: 'o', email: 'o@e.com', isConfirmed: true, createdAt }, 'El nombre es requerido'],
-        ['missing username', { id: '1', name: 'O', email: 'o@e.com', isConfirmed: true, createdAt }, 'El nombre de usuario es querido'],
-        ['missing email', { id: '1', name: 'O', username: 'o', isConfirmed: true, createdAt }, 'El email es requerido'],
-        ['missing isConfirmed', { id: '1', name: 'O', username: 'o', email: 'o@e.com', createdAt }, 'La confirmación de la cuenta es necesaria'],
-        ['missing createdAt', { id: '1', name: 'O', username: 'o', email: 'o@e.com', isConfirmed: true }, 'La fecha de creación es necesaria'],
+        [
+            'missing id',
+            { name: 'O', username: 'o', email: 'o@e.com', isConfirmed: true, createdAt },
+            'El id es requerido',
+        ],
+        [
+            'missing name',
+            { id: '1', username: 'o', email: 'o@e.com', isConfirmed: true, createdAt },
+            'El nombre es requerido',
+        ],
+        [
+            'missing username',
+            { id: '1', name: 'O', email: 'o@e.com', isConfirmed: true, createdAt },
+            'El nombre de usuario es querido',
+        ],
+        [
+            'missing email',
+            { id: '1', name: 'O', username: 'o', isConfirmed: true, createdAt },
+            'El email es requerido',
+        ],
+        [
+            'missing isConfirmed',
+            { id: '1', name: 'O', username: 'o', email: 'o@e.com', createdAt },
+            'La confirmación de la cuenta es necesaria',
+        ],
+        [
+            'missing createdAt',
+            { id: '1', name: 'O', username: 'o', email: 'o@e.com', isConfirmed: true },
+            'La fecha de creación es necesaria',
+        ],
     ])('should throw CustomError.internalServer when %s', (_label, input, expectedMessage) => {
         try {
             UserEntity.fromObject(input);

@@ -14,9 +14,8 @@ jest.unstable_mockModule('cloudinary', () => ({
     },
 }));
 
-const { CloudinaryImageStorage } = await import(
-    '../../../../src/infrastructure/adapters/cloudinary-image-storage.adapter'
-);
+const { CloudinaryImageStorage } =
+    await import('../../../../src/infrastructure/adapters/cloudinary-image-storage.adapter');
 
 describe('CloudinaryImageStorage', () => {
     beforeEach(() => {
@@ -39,10 +38,12 @@ describe('CloudinaryImageStorage', () => {
 
     it('should upload buffer via upload_stream and resolve secure_url', async () => {
         const endMock = jest.fn();
-        mockUploadStream.mockImplementation((_options: unknown, cb: (err: unknown, res?: { secure_url: string }) => void) => {
-            cb(null, { secure_url: 'https://cdn.example.com/avatar.png' });
-            return { end: endMock };
-        });
+        mockUploadStream.mockImplementation(
+            (_options: unknown, cb: (err: unknown, res?: { secure_url: string }) => void) => {
+                cb(null, { secure_url: 'https://cdn.example.com/avatar.png' });
+                return { end: endMock };
+            },
+        );
 
         const storage = new CloudinaryImageStorage({
             cloudName: 'c',
@@ -69,20 +70,24 @@ describe('CloudinaryImageStorage', () => {
     });
 
     it('should reject when upload_stream returns an error or empty result', async () => {
-        mockUploadStream.mockImplementation((_options: unknown, cb: (err: unknown, res?: unknown) => void) => {
-            cb(new Error('Upload error'));
-            return { end: jest.fn() };
-        });
+        mockUploadStream.mockImplementation(
+            (_options: unknown, cb: (err: unknown, res?: unknown) => void) => {
+                cb(new Error('Upload error'));
+                return { end: jest.fn() };
+            },
+        );
 
         const storage = new CloudinaryImageStorage({ cloudName: 'c', apiKey: 'k', apiSecret: 's' });
         await expect(
             storage.upload({ key: 'k', buffer: Buffer.from('x'), mimeType: 'image/png' }),
         ).rejects.toThrow('Upload error');
 
-        mockUploadStream.mockImplementation((_options: unknown, cb: (err: unknown, res?: unknown) => void) => {
-            cb(null, undefined);
-            return { end: jest.fn() };
-        });
+        mockUploadStream.mockImplementation(
+            (_options: unknown, cb: (err: unknown, res?: unknown) => void) => {
+                cb(null, undefined);
+                return { end: jest.fn() };
+            },
+        );
 
         await expect(
             storage.upload({ key: 'k', buffer: Buffer.from('x'), mimeType: 'image/png' }),

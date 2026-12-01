@@ -41,17 +41,8 @@ export class ProjectEntity {
     }
 
     public static fromObject(object: Record<string, any>): ProjectEntity {
-        const {
-            id,
-            _id,
-            name,
-            client,
-            description,
-            manager,
-            collaborators,
-            createdAt,
-            updatedAt,
-        } = object;
+        const { id, _id, name, client, description, manager, collaborators, createdAt, updatedAt } =
+            object;
 
         const projectId = (id || _id)?.toString();
         const resolvedManagerId = extractId(manager);

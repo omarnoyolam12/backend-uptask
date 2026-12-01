@@ -33,4 +33,3 @@ export class JoseTokenSigner implements TokenSigner {
         }
     }
 }
-

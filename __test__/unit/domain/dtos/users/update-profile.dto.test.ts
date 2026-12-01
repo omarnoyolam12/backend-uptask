@@ -59,10 +59,26 @@ describe('UpdateProfileDto', () => {
 
     it.each([
         ['missing id', { values: { name: 'Omar' } }, 'El ID es requerido'],
-        ['short name', { id: 'u1', values: { name: 'O' } }, 'El nombre debe tener al menos 2 caracteres'],
-        ['invalid username', { id: 'u1', values: { username: 'bad-name' } }, 'El nombre de usuario solo puede contener letras, números y guiones bajos'],
-        ['invalid email', { id: 'u1', values: { email: 'bad' }, currentPassword: '123' }, 'El email no tiene un formato válido'],
-        ['empty currentPassword', { id: 'u1', values: { email: 'a@b.com' }, currentPassword: '' }, 'La contraseña actual no puede estar vacía'],
+        [
+            'short name',
+            { id: 'u1', values: { name: 'O' } },
+            'El nombre debe tener al menos 2 caracteres',
+        ],
+        [
+            'invalid username',
+            { id: 'u1', values: { username: 'bad-name' } },
+            'El nombre de usuario solo puede contener letras, números y guiones bajos',
+        ],
+        [
+            'invalid email',
+            { id: 'u1', values: { email: 'bad' }, currentPassword: '123' },
+            'El email no tiene un formato válido',
+        ],
+        [
+            'empty currentPassword',
+            { id: 'u1', values: { email: 'a@b.com' }, currentPassword: '' },
+            'La contraseña actual no puede estar vacía',
+        ],
     ])('should fail for %s', (_label, input, expectedError) => {
         const [error, dto] = UpdateProfileDto.create(input);
         expect(error).toBe(expectedError);

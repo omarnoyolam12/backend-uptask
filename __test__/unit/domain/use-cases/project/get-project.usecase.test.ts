@@ -19,7 +19,9 @@ describe('GetProject UseCase', () => {
             makeProjectEntity({ managerId: 'mgr-1', collaboratorIds: ['col-1'] }),
         );
 
-        await expect(new GetProject(projectRepo).execute('project-1', 'outsider')).rejects.toMatchObject({
+        await expect(
+            new GetProject(projectRepo).execute('project-1', 'outsider'),
+        ).rejects.toMatchObject({
             statusCode: 404,
             message: 'Proyecto no encontrado',
         });

@@ -176,7 +176,10 @@ describe('UserController', () => {
         expect(res1.json).toHaveBeenCalledWith({ error: expect.any(String) });
 
         const res2 = createMockRes();
-        controller.searchUser({ userId: 'user-1', params: { query: '' } } as unknown as Request, res2);
+        controller.searchUser(
+            { userId: 'user-1', params: { query: '' } } as unknown as Request,
+            res2,
+        );
         expect(res2.status).toHaveBeenCalledWith(400);
         expect(res2.json).toHaveBeenCalledWith({ error: expect.any(String) });
 

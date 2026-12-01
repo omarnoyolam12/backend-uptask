@@ -14,9 +14,8 @@ describe('refresh-cookie helper', () => {
 
     it('should configure lax non-secure cookie outside production', async () => {
         process.env.NODE_ENV = 'test';
-        const { REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions } = await import(
-            '../../../../src/presentation/helpers/refresh-cookie'
-        );
+        const { REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions } =
+            await import('../../../../src/presentation/helpers/refresh-cookie');
 
         expect(REFRESH_TOKEN_COOKIE_NAME).toBe('refreshToken');
         expect(refreshTokenCookieOptions).toEqual({
@@ -30,9 +29,8 @@ describe('refresh-cookie helper', () => {
 
     it('should configure secure none cookie in production', async () => {
         process.env.NODE_ENV = 'production';
-        const { refreshTokenCookieOptions } = await import(
-            '../../../../src/presentation/helpers/refresh-cookie'
-        );
+        const { refreshTokenCookieOptions } =
+            await import('../../../../src/presentation/helpers/refresh-cookie');
 
         expect(refreshTokenCookieOptions.secure).toBe(true);
         expect(refreshTokenCookieOptions.sameSite).toBe('none');

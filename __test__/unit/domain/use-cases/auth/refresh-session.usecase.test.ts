@@ -19,9 +19,7 @@ describe('RefreshSession UseCase', () => {
         const signer = createMockTokenSigner();
         const generator = createMockRefreshTokenGenerator();
 
-        generator.hash
-            .mockReturnValueOnce('old-hash')
-            .mockReturnValueOnce('new-hash');
+        generator.hash.mockReturnValueOnce('old-hash').mockReturnValueOnce('new-hash');
         generator.generate.mockReturnValue('new-refresh-token');
         refreshRepo.findByHash.mockResolvedValue(
             new RefreshTokenEntity({

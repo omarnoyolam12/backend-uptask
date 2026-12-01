@@ -18,7 +18,10 @@ describe('AddCollaborator UseCase', () => {
         const projectRepo = createMockProjectRepository();
         const userRepo = createMockUserRepository();
         const project = makeProjectEntity({ managerId: 'manager-1', collaboratorIds: [] });
-        const updated = makeProjectEntity({ managerId: 'manager-1', collaboratorIds: ['new-user'] });
+        const updated = makeProjectEntity({
+            managerId: 'manager-1',
+            collaboratorIds: ['new-user'],
+        });
 
         projectRepo.getById.mockResolvedValue(project);
         userRepo.getById.mockResolvedValue(makeUserEntity({ id: 'new-user', isConfirmed: true }));
@@ -92,7 +95,9 @@ describe('AddCollaborator UseCase', () => {
         projectRepo.getById.mockResolvedValue(makeProjectEntity({ managerId: 'manager-1' }));
         userRepo.getById.mockResolvedValue(makeUserEntity({ id: 'new-user', isConfirmed: false }));
 
-        await expect(new AddCollaborator(projectRepo, userRepo).execute(dto!)).rejects.toMatchObject({
+        await expect(
+            new AddCollaborator(projectRepo, userRepo).execute(dto!),
+        ).rejects.toMatchObject({
             statusCode: 400,
             message: 'El usuario no ha confirmado su cuenta',
         });

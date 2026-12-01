@@ -1,5 +1,9 @@
 import mongoose from 'mongoose';
-import { connectTestMongo, clearTestMongo, disconnectTestMongo } from '../../../helpers/mongo-memory';
+import {
+    connectTestMongo,
+    clearTestMongo,
+    disconnectTestMongo,
+} from '../../../helpers/mongo-memory';
 import { UserModel } from '../../../../src/data/mongo/models/user.model';
 import { ProjectModel } from '../../../../src/data/mongo/models/project.model';
 import { ConfirmationCodeModel } from '../../../../src/data/mongo/models/confirmation-code.model';

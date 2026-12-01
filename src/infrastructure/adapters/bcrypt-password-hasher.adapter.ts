@@ -2,7 +2,6 @@ import { compare, hash } from 'bcryptjs';
 import { PasswordHasher } from '../../domain/adapters/password-hasher.adapter';
 
 export class BcryptPasswordHasher implements PasswordHasher {
-
     constructor(private readonly saltRounds: number = 12) {}
 
     async hash(plain: string): Promise<string> {
@@ -13,4 +12,3 @@ export class BcryptPasswordHasher implements PasswordHasher {
         return compare(plain, hashed);
     }
 }
-

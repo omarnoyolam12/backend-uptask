@@ -8,7 +8,6 @@ export interface CloudinaryImageStorageOptions {
 }
 
 export class CloudinaryImageStorage implements ImageStorage {
-
     constructor({ cloudName, apiKey, apiSecret }: CloudinaryImageStorageOptions) {
         cloudinary.config({
             cloud_name: cloudName,
@@ -41,4 +40,3 @@ export class CloudinaryImageStorage implements ImageStorage {
         await cloudinary.uploader.destroy(key, { resource_type: 'image' });
     }
 }
-

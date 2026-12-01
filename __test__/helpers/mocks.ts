@@ -11,7 +11,11 @@ import {
     RefreshTokenGenerator,
     TokenSigner,
 } from '../../src/domain/adapters';
-import { UserEntity, UserCredentialsEntity, UserSummaryEntity } from '../../src/domain/entities/users';
+import {
+    UserEntity,
+    UserCredentialsEntity,
+    UserSummaryEntity,
+} from '../../src/domain/entities/users';
 import { ProjectEntity } from '../../src/domain/entities/project';
 
 export const createMockUserRepository = (): jest.Mocked<UserRepository> => ({
@@ -28,11 +32,12 @@ export const createMockUserRepository = (): jest.Mocked<UserRepository> => ({
     markAsConfirmed: jest.fn(),
 });
 
-export const createMockConfirmationCodeRepository = (): jest.Mocked<ConfirmationCodeRepository> => ({
-    save: jest.fn(),
-    findByUser: jest.fn(),
-    deleteByUser: jest.fn(),
-});
+export const createMockConfirmationCodeRepository =
+    (): jest.Mocked<ConfirmationCodeRepository> => ({
+        save: jest.fn(),
+        findByUser: jest.fn(),
+        deleteByUser: jest.fn(),
+    });
 
 export const createMockRefreshTokenRepository = (): jest.Mocked<RefreshTokenRepository> => ({
     save: jest.fn(),
