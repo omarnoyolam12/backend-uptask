@@ -40,7 +40,7 @@ export class AuthController {
 
     public register = (req: Request, res: Response) => {
         const [error, registerDto] = RegisterDto.create(req.body);
-        if(error) return res.status(400).json({error});
+        if (error) return handleError(res, error);
 
         new Register(
             this.userRepository, 
@@ -60,7 +60,7 @@ export class AuthController {
 
     public confirmAccount = (req: Request, res: Response) => {
         const [error, confirmAccountDto] = ConfirmAccountDto.create(req.body);
-        if(error) return res.status(400).json({error});
+        if (error) return handleError(res, error);
 
         new ConfirmAccount(
             this.userRepository,
@@ -77,7 +77,7 @@ export class AuthController {
 
     public resendConfirmation = (req: Request, res: Response) => {
         const [error, resendConfirmationDto] = ResendConfirmationDto.create(req.body);
-        if(error) return res.status(400).json({error});
+        if (error) return handleError(res, error);
 
         new ResendConfirmation(
             this.userRepository,
@@ -95,7 +95,7 @@ export class AuthController {
 
     public login = (req: Request, res: Response) => {
         const [error, loginDto] = LoginDto.create(req.body);
-        if(error) return res.status(400).json({error});
+        if (error) return handleError(res, error);
 
         new Login(
             this.userRepository,
@@ -121,7 +121,7 @@ export class AuthController {
         const [error, refreshSessionDto] = RefreshSessionDto.create({
             refreshToken: req.cookies?.[REFRESH_TOKEN_COOKIE_NAME],
         });
-        if(error) return res.status(400).json({error});
+        if (error) return handleError(res, error);
 
         new RefreshSession(
             this.userRepository,
@@ -146,7 +146,7 @@ export class AuthController {
         const [error, logoutDto] = LogoutDto.create({
             refreshToken: req.cookies?.[REFRESH_TOKEN_COOKIE_NAME],
         });
-        if(error) return res.status(400).json({error});
+        if (error) return handleError(res, error);
 
         new Logout(
             this.refreshTokenRepository,

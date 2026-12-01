@@ -1,10 +1,8 @@
 import { z } from 'zod';
+import { normalizedEmailSchema } from '../shared/email.schema';
 
 const confirmAccountSchema = z.object({
-    email: z
-        .email('El email no tiene un formato válido')
-        .trim()
-        .toLowerCase(),
+    email: normalizedEmailSchema,
     code: z
         .string({ error: 'El código es requerido' })
         .trim()

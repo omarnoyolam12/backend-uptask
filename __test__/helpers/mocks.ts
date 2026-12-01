@@ -1,0 +1,118 @@
+import { jest } from '@jest/globals';
+import {
+    ConfirmationCodeRepository,
+    ProjectRepository,
+    RefreshTokenRepository,
+    UserRepository,
+} from '../../src/domain/repositories';
+import {
+    EmailSender,
+    PasswordHasher,
+    RefreshTokenGenerator,
+    TokenSigner,
+} from '../../src/domain/adapters';
+import { UserEntity, UserCredentialsEntity, UserSummaryEntity } from '../../src/domain/entities/users';
+import { ProjectEntity } from '../../src/domain/entities/project';
+
+export const createMockUserRepository = (): jest.Mocked<UserRepository> => ({
+    create: jest.fn(),
+    getById: jest.fn(),
+    findByEmail: jest.fn(),
+    findByUsername: jest.fn(),
+    findExact: jest.fn(),
+    getSummariesByIds: jest.fn(),
+    getCredentialsByEmail: jest.fn(),
+    getCredentialsById: jest.fn(),
+    update: jest.fn(),
+    updatePassword: jest.fn(),
+    markAsConfirmed: jest.fn(),
+});
+
+export const createMockConfirmationCodeRepository = (): jest.Mocked<ConfirmationCodeRepository> => ({
+    save: jest.fn(),
+    findByUser: jest.fn(),
+    deleteByUser: jest.fn(),
+});
+
+export const createMockRefreshTokenRepository = (): jest.Mocked<RefreshTokenRepository> => ({
+    save: jest.fn(),
+    findByHash: jest.fn(),
+    deleteByHash: jest.fn(),
+    deleteByUser: jest.fn(),
+});
+
+export const createMockProjectRepository = (): jest.Mocked<ProjectRepository> => ({
+    create: jest.fn(),
+    getAllByUser: jest.fn(),
+    getById: jest.fn(),
+    update: jest.fn(),
+    delete: jest.fn(),
+    addCollaborator: jest.fn(),
+    removeCollaborator: jest.fn(),
+});
+
+export const createMockPasswordHasher = (): jest.Mocked<PasswordHasher> => ({
+    hash: jest.fn(),
+    compare: jest.fn(),
+});
+
+export const createMockTokenSigner = (): jest.Mocked<TokenSigner> => ({
+    sign: jest.fn(),
+    verify: jest.fn(),
+});
+
+export const createMockRefreshTokenGenerator = (): jest.Mocked<RefreshTokenGenerator> => ({
+    generate: jest.fn(),
+    hash: jest.fn(),
+});
+
+export const createMockEmailSender = (): jest.Mocked<EmailSender> => ({
+    send: jest.fn(),
+    sendConfirmationEmail: jest.fn(),
+    sendResendConfirmationEmail: jest.fn(),
+});
+
+export const makeUserEntity = (overrides: Partial<UserEntity> = {}): UserEntity =>
+    new UserEntity({
+        id: 'user-1',
+        name: 'Omar Noyola',
+        username: 'omar_dev',
+        email: 'omar@example.com',
+        isConfirmed: true,
+        createdAt: new Date('2026-01-01T00:00:00.000Z'),
+        ...overrides,
+    });
+
+export const makeUserCredentialsEntity = (
+    overrides: Partial<UserCredentialsEntity> = {},
+): UserCredentialsEntity =>
+    new UserCredentialsEntity({
+        id: 'user-1',
+        email: 'omar@example.com',
+        password: 'hashed-password',
+        isConfirmed: true,
+        ...overrides,
+    });
+
+export const makeUserSummaryEntity = (
+    overrides: Partial<UserSummaryEntity> = {},
+): UserSummaryEntity =>
+    new UserSummaryEntity({
+        id: 'user-2',
+        name: 'Collaborator',
+        username: 'collab',
+        ...overrides,
+    });
+
+export const makeProjectEntity = (overrides: Partial<ProjectEntity> = {}): ProjectEntity =>
+    new ProjectEntity({
+        id: 'project-1',
+        name: 'UpTask',
+        client: 'Acme',
+        description: 'Task manager',
+        managerId: 'manager-1',
+        collaboratorIds: ['collab-1'],
+        createdAt: new Date('2026-01-01T00:00:00.000Z'),
+        updatedAt: new Date('2026-01-02T00:00:00.000Z'),
+        ...overrides,
+    });

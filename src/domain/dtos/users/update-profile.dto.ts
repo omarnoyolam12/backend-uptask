@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { normalizedEmailSchema } from '../shared/email.schema';
 
 export interface UpdateProfileValues {
     name?: string;
@@ -21,11 +22,7 @@ const updateProfileValuesSchema = z.object({
         .max(30, 'El nombre de usuario no puede exceder los 30 caracteres')
         .regex(/^[a-z0-9_]+$/, 'El nombre de usuario solo puede contener letras, números y guiones bajos')
         .optional(),
-    email: z
-        .email('El email no tiene un formato válido')
-        .trim()
-        .toLowerCase()
-        .optional(),
+    email: normalizedEmailSchema.optional(),
 }).refine(
     (values) =>
         values.name !== undefined ||

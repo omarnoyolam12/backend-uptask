@@ -47,7 +47,7 @@ export class UserController {
 
     public updateProfile = (req: Request, res: Response) => {
         const [error, updateProfileDto] = UpdateProfileDto.create({id: req.userId, ...req.body});
-        if(error) return handleError(res, error);
+        if (error) return handleError(res, error);
 
         new UpdateProfile(this.userRepository, this.passwordHasher)
             .execute(updateProfileDto!)
@@ -62,7 +62,7 @@ export class UserController {
 
     public searchUser = (req: Request, res: Response) => {
         const [error, searchUserDto] = SearchUserDto.create({ requesterId: req.userId, query: req.params.query });
-        if(error) return handleError(res, error);
+        if (error) return handleError(res, error);
 
         new SearchUsers(this.userRepository)
             .execute(searchUserDto!)
@@ -77,7 +77,7 @@ export class UserController {
 
     public changePassword = (req: Request, res: Response) => {
         const [error, changePasswordDto] = ChangePasswordDto.create({id: req.userId, ...req.body});
-        if(error) return handleError(res, error);
+        if (error) return handleError(res, error);
 
         new ChangePassword(
             this.userRepository,
