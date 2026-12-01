@@ -68,8 +68,18 @@ export class UserMongoDatasourceImpl implements UserDatasource {
         return UserSummaryEntity.fromObject(user);
     }
     
-    getSummariesByIds(ids: string[]): Promise<UserSummaryEntity[]> {
-        throw new Error("Method not implemented.");
+    async getSummariesByIds(ids: string[]): Promise<UserSummaryEntity[]> {
+        if (ids.length === 0) return [];
+
+        if (ids.some((id) => !isValidObjectId(id))) {
+            throw CustomError.badRequest("ID de usuario no válido");
+        }
+
+        const users = await UserModel.find({ _id: { $in: ids } })
+            .select('_id name username avatarUrl')
+            .lean();
+
+        return users.map((user) => UserSummaryEntity.fromObject(user));
     }
     
     async getCredentialsByEmail(email: string): Promise<UserCredentialsEntity | null> {
