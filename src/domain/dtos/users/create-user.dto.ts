@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { normalizedEmailSchema } from '../shared/email.schema';
 
 const createUserSchema = z.object({
     name: z
@@ -12,7 +13,10 @@ const createUserSchema = z.object({
         .toLowerCase()
         .min(3, 'El nombre de usuario debe tener al menos 3 caracteres')
         .max(30, 'El nombre de usuario no puede exceder los 30 caracteres')
-        .regex(/^[a-z0-9_]+$/, 'El nombre de usuario solo puede contener letras, números y guiones bajos'),
+        .regex(
+            /^[a-z0-9_]+$/,
+            'El nombre de usuario solo puede contener letras, números y guiones bajos',
+        ),
     password: z
         .string({ error: 'La contraseña es requerida' })
         .min(8, 'La contraseña debe tener al menos 8 caracteres')
@@ -20,10 +24,7 @@ const createUserSchema = z.object({
         .regex(/[a-z]/, 'La contraseña debe contener al menos una letra minúscula')
         .regex(/[0-9]/, 'La contraseña debe contener al menos un número')
         .regex(/[^A-Za-z0-9]/, 'La contraseña debe contener al menos un carácter especial'),
-    email: z
-        .email('El email no tiene un formato válido')
-        .trim()
-        .toLowerCase(),
+    email: normalizedEmailSchema,
 });
 
 export class CreateUserDto {

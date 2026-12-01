@@ -12,10 +12,7 @@ declare global {
 }
 
 export class AuthMiddleware {
-
-    constructor(
-        private readonly tokenSigner: TokenSigner,
-    ) {}
+    constructor(private readonly tokenSigner: TokenSigner) {}
 
     public validateJWT = async (req: Request, res: Response, next: NextFunction) => {
         const authorization = req.header('Authorization');

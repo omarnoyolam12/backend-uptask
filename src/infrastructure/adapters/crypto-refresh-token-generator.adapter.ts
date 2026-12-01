@@ -2,7 +2,6 @@ import { createHash, randomBytes } from 'node:crypto';
 import { RefreshTokenGenerator } from '../../domain/adapters/refresh-token-generator.adapter';
 
 export class CryptoRefreshTokenGenerator implements RefreshTokenGenerator {
-
     constructor(private readonly byteLength: number = 48) {}
 
     generate(): string {
@@ -13,4 +12,3 @@ export class CryptoRefreshTokenGenerator implements RefreshTokenGenerator {
         return createHash('sha256').update(token).digest('hex');
     }
 }
-

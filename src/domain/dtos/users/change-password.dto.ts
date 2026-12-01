@@ -2,10 +2,7 @@ import { z } from 'zod';
 
 const changePasswordSchema = z
     .object({
-        id: z
-            .string({ error: 'El ID es requerido' })
-            .trim()
-            .min(1, 'El ID es requerido'),
+        id: z.string({ error: 'El ID es requerido' }).trim().min(1, 'El ID es requerido'),
         currentPassword: z
             .string({ error: 'La contraseña actual es requerida' })
             .min(1, 'La contraseña actual es requerida'),
@@ -15,15 +12,15 @@ const changePasswordSchema = z
             .regex(/[A-Z]/, 'La nueva contraseña debe contener al menos una letra mayúscula')
             .regex(/[a-z]/, 'La nueva contraseña debe contener al menos una letra minúscula')
             .regex(/[0-9]/, 'La nueva contraseña debe contener al menos un número')
-            .regex(/[^A-Za-z0-9]/, 'La nueva contraseña debe contener al menos un carácter especial'),
+            .regex(
+                /[^A-Za-z0-9]/,
+                'La nueva contraseña debe contener al menos un carácter especial',
+            ),
     })
-    .refine(
-        (data) => data.currentPassword !== data.newPassword,
-        {
-            message: 'La nueva contraseña debe ser diferente a la actual',
-            path: ['newPassword'],
-        },
-    );
+    .refine((data) => data.currentPassword !== data.newPassword, {
+        message: 'La nueva contraseña debe ser diferente a la actual',
+        path: ['newPassword'],
+    });
 
 export class ChangePasswordDto {
     private constructor(

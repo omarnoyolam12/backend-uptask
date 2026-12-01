@@ -32,7 +32,7 @@ export class UserSummaryEntity {
             id: userId,
             name,
             username,
-            avatarUrl
+            avatarUrl,
         });
     }
 }

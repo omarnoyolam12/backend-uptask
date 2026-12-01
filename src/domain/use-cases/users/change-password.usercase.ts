@@ -1,7 +1,7 @@
-import { UserRepository, RefreshTokenRepository } from "../../repositories";
-import { ChangePasswordDto } from "../../dtos/users";
-import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from "../../adapters";
-import { CustomError } from "../../errors/custom.error";
+import { UserRepository, RefreshTokenRepository } from '../../repositories';
+import { ChangePasswordDto } from '../../dtos/users';
+import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from '../../adapters';
+import { CustomError } from '../../errors/custom.error';
 
 export interface ChangePasswordResult {
     accessToken: string;
@@ -21,14 +21,17 @@ export class ChangePassword implements ChangePasswordUseCase {
         private readonly passwordHasher: PasswordHasher,
         private readonly tokenSigner: TokenSigner,
         private readonly refreshTokenGenerator: RefreshTokenGenerator,
-    ) { }
+    ) {}
 
     async execute(changePasswordDto: ChangePasswordDto): Promise<ChangePasswordResult> {
         const { id, currentPassword, newPassword } = changePasswordDto;
 
         const credentials = await this.repository.getCredentialsById(id);
 
-        const isValidPassword = await this.passwordHasher.compare(currentPassword, credentials.password);
+        const isValidPassword = await this.passwordHasher.compare(
+            currentPassword,
+            credentials.password,
+        );
         if (!isValidPassword) {
             throw CustomError.forbidden('La contraseña actual es incorrecta');
         }

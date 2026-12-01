@@ -1,16 +1,12 @@
 import { z } from 'zod';
+import { normalizedEmailSchema } from '../shared/email.schema';
 
 const resendConfirmationSchema = z.object({
-    email: z
-        .email('El email no tiene un formato válido')
-        .trim()
-        .toLowerCase(),
+    email: normalizedEmailSchema,
 });
 
 export class ResendConfirmationDto {
-    private constructor(
-        public readonly email: string,
-    ) {}
+    private constructor(public readonly email: string) {}
 
     static create(props: Record<string, unknown>): [string?, ResendConfirmationDto?] {
         const result = resendConfirmationSchema.safeParse(props);

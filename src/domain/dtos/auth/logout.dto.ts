@@ -8,9 +8,7 @@ const logoutSchema = z.object({
 });
 
 export class LogoutDto {
-    private constructor(
-        public readonly refreshToken: string,
-    ) {}
+    private constructor(public readonly refreshToken: string) {}
 
     static create(props: Record<string, unknown>): [string?, LogoutDto?] {
         const result = logoutSchema.safeParse(props);

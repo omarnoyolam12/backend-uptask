@@ -1,10 +1,8 @@
 import { z } from 'zod';
+import { normalizedEmailSchema } from '../shared/email.schema';
 
 const loginSchema = z.object({
-    email: z
-        .email('El email no tiene un formato válido')
-        .trim()
-        .toLowerCase(),
+    email: normalizedEmailSchema,
     password: z
         .string({ error: 'La contraseña es requerida' })
         .min(1, 'La contraseña es requerida'),
