@@ -15,6 +15,7 @@ export class ProjectMongoDatasourceImpl implements ProjectDatasource {
             name: dto.name,
             client: dto.client,
             description: dto.description,
+            deadline: dto.deadline,
             manager: dto.managerId,
         });
 

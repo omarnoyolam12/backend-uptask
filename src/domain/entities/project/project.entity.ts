@@ -5,6 +5,7 @@ export interface ProjectEntityOptions {
     name: string;
     client: string;
     description?: string;
+    deadline?: Date;
     managerId: string;
     collaboratorIds: string[];
     createdAt: Date;
@@ -24,6 +25,7 @@ export class ProjectEntity {
     public readonly name: string;
     public readonly client: string;
     public readonly description?: string;
+    public readonly deadline?: Date;
     public readonly managerId: string;
     public readonly collaboratorIds: string[];
     public readonly createdAt: Date;
@@ -34,6 +36,7 @@ export class ProjectEntity {
         this.name = options.name;
         this.client = options.client;
         this.description = options.description;
+        this.deadline = options.deadline;
         this.managerId = options.managerId;
         this.collaboratorIds = options.collaboratorIds;
         this.createdAt = options.createdAt;
@@ -41,8 +44,18 @@ export class ProjectEntity {
     }
 
     public static fromObject(object: Record<string, any>): ProjectEntity {
-        const { id, _id, name, client, description, manager, collaborators, createdAt, updatedAt } =
-            object;
+        const {
+            id,
+            _id,
+            name,
+            client,
+            description,
+            deadline,
+            manager,
+            collaborators,
+            createdAt,
+            updatedAt,
+        } = object;
 
         const projectId = (id || _id)?.toString();
         const resolvedManagerId = extractId(manager);
@@ -62,6 +75,11 @@ export class ProjectEntity {
             name,
             client,
             description,
+            deadline: deadline
+                ? deadline instanceof Date
+                    ? deadline
+                    : new Date(deadline)
+                : undefined,
             managerId: resolvedManagerId,
             collaboratorIds: resolvedCollaboratorIds,
             createdAt: createdAt instanceof Date ? createdAt : new Date(createdAt),

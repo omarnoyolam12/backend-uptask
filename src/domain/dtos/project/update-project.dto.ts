@@ -1,9 +1,11 @@
 import { z } from 'zod';
+import { createOptionalDateSchema } from '../shared/date.schema';
 
 export interface UpdateProjectValues {
     name?: string;
     client?: string;
     description?: string;
+    deadline?: Date;
 }
 
 const updateProjectValuesSchema = z
@@ -22,12 +24,14 @@ const updateProjectValuesSchema = z
             .string({ error: 'La descripción debe ser un texto válido' })
             .trim()
             .optional(),
+        deadline: createOptionalDateSchema('La fecha límite debe ser una fecha válida'),
     })
     .refine(
         (values) =>
             values.name !== undefined ||
             values.client !== undefined ||
-            values.description !== undefined,
+            values.description !== undefined ||
+            values.deadline !== undefined,
         { message: 'Debes enviar al menos un campo para actualizar' },
     );
 

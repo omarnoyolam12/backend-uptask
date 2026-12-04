@@ -60,6 +60,33 @@ describe('ProjectEntity', () => {
         });
         expect(noCollaborators.managerId).toBe('mgr-pop');
         expect(noCollaborators.collaboratorIds).toEqual([]);
+        expect(noCollaborators.deadline).toBeUndefined();
+    });
+
+    it('should parse optional deadline from Date or ISO string', () => {
+        const deadline = new Date('2026-02-01T00:00:00.000Z');
+
+        const fromDate = ProjectEntity.fromObject({
+            id: 'proj-1',
+            name: 'UpTask',
+            client: 'Acme',
+            deadline,
+            manager: 'mgr-1',
+            createdAt,
+            updatedAt,
+        });
+        expect(fromDate.deadline).toEqual(deadline);
+
+        const fromString = ProjectEntity.fromObject({
+            id: 'proj-1',
+            name: 'UpTask',
+            client: 'Acme',
+            deadline: deadline.toISOString(),
+            manager: 'mgr-1',
+            createdAt,
+            updatedAt,
+        });
+        expect(fromString.deadline).toEqual(deadline);
     });
 
     it.each([

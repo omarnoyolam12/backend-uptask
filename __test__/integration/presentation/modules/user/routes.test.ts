@@ -89,19 +89,19 @@ describe('UserRoutes Integration (/api/users)', () => {
         const user2 = await registerConfirmAndLogin('Ana', 'ana_dev', 'ana@example.com');
 
         const byUsername = await request(app)
-            .put('/api/users/search/ana_dev')
+            .get('/api/users/search/ana_dev')
             .set('Authorization', `Bearer ${user1.accessToken}`);
         expect(byUsername.status).toBe(200);
         expect(byUsername.body.data.id).toBe(user2.user.id);
 
         const byEmail = await request(app)
-            .put('/api/users/search/ana@example.com')
+            .get('/api/users/search/ana@example.com')
             .set('Authorization', `Bearer ${user1.accessToken}`);
         expect(byEmail.status).toBe(200);
         expect(byEmail.body.data.id).toBe(user2.user.id);
 
         const selfSearch = await request(app)
-            .put('/api/users/search/omar_dev')
+            .get('/api/users/search/omar_dev')
             .set('Authorization', `Bearer ${user1.accessToken}`);
         expect(selfSearch.status).toBe(404);
     });

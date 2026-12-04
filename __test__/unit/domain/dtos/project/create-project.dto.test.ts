@@ -25,6 +25,29 @@ describe('CreateProjectDto', () => {
         });
         expect(errNoDesc).toBeUndefined();
         expect(dtoNoDesc?.description).toBeUndefined();
+        expect(dtoNoDesc?.deadline).toBeUndefined();
+    });
+
+    it('should accept optional deadline as Date or valid date string', () => {
+        const deadline = new Date('2026-12-31T00:00:00.000Z');
+
+        const [errDate, dtoDate] = CreateProjectDto.create({
+            managerId: 'mgr-1',
+            name: 'UpTask',
+            client: 'Acme',
+            deadline,
+        });
+        expect(errDate).toBeUndefined();
+        expect(dtoDate?.deadline).toEqual(deadline);
+
+        const [errStr, dtoStr] = CreateProjectDto.create({
+            managerId: 'mgr-1',
+            name: 'UpTask',
+            client: 'Acme',
+            deadline: deadline.toISOString(),
+        });
+        expect(errStr).toBeUndefined();
+        expect(dtoStr?.deadline).toEqual(deadline);
     });
 
     it.each([
@@ -40,6 +63,16 @@ describe('CreateProjectDto', () => {
             'invalid description type',
             { managerId: 'm1', name: 'P', client: 'C', description: 123 },
             'La descripción debe ser un texto válido',
+        ],
+        [
+            'invalid deadline string',
+            { managerId: 'm1', name: 'P', client: 'C', deadline: 'not-a-date' },
+            'La fecha límite debe ser una fecha válida',
+        ],
+        [
+            'invalid deadline type',
+            { managerId: 'm1', name: 'P', client: 'C', deadline: 123 },
+            'La fecha límite debe ser una fecha válida',
         ],
     ])('should fail for %s', (_label, input, expectedError) => {
         const [error, dto] = CreateProjectDto.create(input);
