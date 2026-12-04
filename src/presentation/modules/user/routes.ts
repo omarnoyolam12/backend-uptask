@@ -33,7 +33,7 @@ export class UserRoutes {
         router.get('/me', controller.getProfile);
         router.put('/me', controller.updateProfile);
         router.put('/me/password', controller.changePassword);
-        router.put('/search/:query', controller.searchUser);
+        router.get('/search/:query', controller.searchUser);
 
         return router;
     }
