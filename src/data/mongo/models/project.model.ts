@@ -4,6 +4,7 @@ export interface IProject {
     name: string;
     client: string;
     description?: string;
+    deadline?: Date;
     manager: Types.ObjectId;
     collaborators: Types.ObjectId[];
     createdAt?: Date;
@@ -25,6 +26,9 @@ const projectSchema = new Schema<IProject>(
         description: {
             type: String,
             trim: true,
+        },
+        deadline: {
+            type: Date,
         },
         manager: {
             type: Schema.Types.ObjectId,

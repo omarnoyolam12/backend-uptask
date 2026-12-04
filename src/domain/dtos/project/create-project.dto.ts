@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { createOptionalDateSchema } from '../shared/date.schema';
 
 const createProjectSchema = z.object({
     managerId: z
@@ -11,6 +12,7 @@ const createProjectSchema = z.object({
         .min(1, 'El nombre del proyecto es requerido'),
     client: z.string({ error: 'El cliente es requerido' }).trim().min(1, 'El cliente es requerido'),
     description: z.string({ error: 'La descripción debe ser un texto válido' }).trim().optional(),
+    deadline: createOptionalDateSchema('La fecha límite debe ser una fecha válida'),
 });
 
 export class CreateProjectDto {
@@ -19,6 +21,7 @@ export class CreateProjectDto {
         public readonly name: string,
         public readonly client: string,
         public readonly description?: string,
+        public readonly deadline?: Date,
     ) {}
 
     static create(props: Record<string, unknown>): [string?, CreateProjectDto?] {
@@ -28,7 +31,7 @@ export class CreateProjectDto {
             return [result.error.issues[0]?.message ?? 'Datos inválidos', undefined];
         }
 
-        const { managerId, name, client, description } = result.data;
-        return [undefined, new CreateProjectDto(managerId, name, client, description)];
+        const { managerId, name, client, description, deadline } = result.data;
+        return [undefined, new CreateProjectDto(managerId, name, client, description, deadline)];
     }
 }
