@@ -8,6 +8,8 @@ import { UserModel } from '../../../../src/data/mongo/models/user.model';
 import { ProjectModel } from '../../../../src/data/mongo/models/project.model';
 import { ConfirmationCodeModel } from '../../../../src/data/mongo/models/confirmation-code.model';
 import { RefreshTokenModel } from '../../../../src/data/mongo/models/refresh-token.model';
+import { TaskModel } from '../../../../src/data/mongo/models/task.model';
+import { TaskStatus } from '../../../../src/domain/entities/task';
 
 describe('Mongo Models Integration', () => {
     beforeAll(async () => {
@@ -17,6 +19,7 @@ describe('Mongo Models Integration', () => {
             ProjectModel.syncIndexes(),
             ConfirmationCodeModel.syncIndexes(),
             RefreshTokenModel.syncIndexes(),
+            TaskModel.syncIndexes(),
         ]);
     });
 
@@ -148,6 +151,58 @@ describe('Mongo Models Integration', () => {
                     expiresAt: new Date(Date.now() + 60_000),
                 }),
             ).rejects.toMatchObject({ code: 11000 });
+        });
+    });
+
+    describe('TaskModel', () => {
+        it('should create a task with default status pending, trim fields, and set timestamps', async () => {
+            const projectId = new mongoose.Types.ObjectId();
+
+            const task = await TaskModel.create({
+                name: '  Diseñar esquema  ',
+                description: '  Definir índices y validaciones  ',
+                project: projectId,
+            });
+
+            expect(task.name).toBe('Diseñar esquema');
+            expect(task.description).toBe('Definir índices y validaciones');
+            expect(task.status).toBe(TaskStatus.PENDING);
+            expect(task.project.toString()).toBe(projectId.toString());
+            expect(task.createdAt).toBeInstanceOf(Date);
+            expect(task.updatedAt).toBeInstanceOf(Date);
+        });
+
+        it('should reject invalid status and require name and project', async () => {
+            const projectId = new mongoose.Types.ObjectId();
+
+            await expect(
+                TaskModel.create({
+                    name: 'Tarea inválida',
+                    status: 'invalid_status',
+                    project: projectId,
+                }),
+            ).rejects.toThrow('El estado de la tarea no es válido');
+
+            await expect(
+                TaskModel.create({
+                    project: projectId,
+                }),
+            ).rejects.toThrow('El nombre de la tarea es requerido');
+
+            await expect(
+                TaskModel.create({
+                    name: 'Sin proyecto',
+                }),
+            ).rejects.toThrow('El proyecto es requerido');
+        });
+
+        it('should define compound index (project, status)', async () => {
+            const indexes = await TaskModel.collection.indexes();
+            const hasCompoundIndex = indexes.some(
+                (idx) => idx.key?.project === 1 && idx.key?.status === 1,
+            );
+
+            expect(hasCompoundIndex).toBe(true);
         });
     });
 });

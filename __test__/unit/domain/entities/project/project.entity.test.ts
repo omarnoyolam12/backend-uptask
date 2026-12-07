@@ -130,4 +130,24 @@ describe('ProjectEntity', () => {
             expect((error as CustomError).message).toBe(expectedMessage);
         }
     });
+
+    it('should check manager and member roles', () => {
+        const entity = ProjectEntity.fromObject({
+            id: 'proj-1',
+            name: 'UpTask',
+            client: 'Acme',
+            manager: 'mgr-1',
+            collaborators: ['col-1'],
+            createdAt,
+            updatedAt,
+        });
+
+        expect(entity.isManager('mgr-1')).toBe(true);
+        expect(entity.isManager('col-1')).toBe(false);
+        expect(entity.isManager('other')).toBe(false);
+
+        expect(entity.isMember('mgr-1')).toBe(true);
+        expect(entity.isMember('col-1')).toBe(true);
+        expect(entity.isMember('other')).toBe(false);
+    });
 });
