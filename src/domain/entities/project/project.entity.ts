@@ -1,4 +1,5 @@
 import { CustomError } from '../../errors/custom.error';
+import { extractId } from '../../helpers';
 
 export interface ProjectEntityOptions {
     id: string;
@@ -11,14 +12,6 @@ export interface ProjectEntityOptions {
     createdAt: Date;
     updatedAt: Date;
 }
-
-const extractId = (value: any): string | undefined => {
-    if (!value) return undefined;
-    if (typeof value === 'string') return value;
-    if (typeof value.toHexString === 'function') return value.toString();
-    if (typeof value === 'object') return (value.id || value._id)?.toString();
-    return String(value);
-};
 
 export class ProjectEntity {
     public readonly id: string;
@@ -85,5 +78,13 @@ export class ProjectEntity {
             createdAt: createdAt instanceof Date ? createdAt : new Date(createdAt),
             updatedAt: updatedAt instanceof Date ? updatedAt : new Date(updatedAt),
         });
+    }
+
+    public isManager(userId: string): boolean {
+        return this.managerId === userId;
+    }
+
+    public isMember(userId: string): boolean {
+        return this.isManager(userId) || this.collaboratorIds.includes(userId);
     }
 }

@@ -1,8 +1,10 @@
 import { jest } from '@jest/globals';
 import {
     ConfirmationCodeRepository,
+    NoteRepository,
     ProjectRepository,
     RefreshTokenRepository,
+    TaskRepository,
     UserRepository,
 } from '../../src/domain/repositories';
 import {
@@ -17,6 +19,7 @@ import {
     UserSummaryEntity,
 } from '../../src/domain/entities/users';
 import { ProjectEntity } from '../../src/domain/entities/project';
+import { TaskEntity, TaskStatus } from '../../src/domain/entities/task';
 
 export const createMockUserRepository = (): jest.Mocked<UserRepository> => ({
     create: jest.fn(),
@@ -54,6 +57,20 @@ export const createMockProjectRepository = (): jest.Mocked<ProjectRepository> =>
     delete: jest.fn(),
     addCollaborator: jest.fn(),
     removeCollaborator: jest.fn(),
+});
+
+export const createMockTaskRepository = (): jest.Mocked<TaskRepository> => ({
+    create: jest.fn(),
+    getByProject: jest.fn(),
+    getById: jest.fn(),
+    update: jest.fn(),
+    updateStatus: jest.fn(),
+    delete: jest.fn(),
+    deleteByProject: jest.fn(),
+});
+
+export const createMockNoteRepository = (): jest.Mocked<NoteRepository> => ({
+    deleteByTask: jest.fn(),
 });
 
 export const createMockPasswordHasher = (): jest.Mocked<PasswordHasher> => ({
@@ -117,6 +134,18 @@ export const makeProjectEntity = (overrides: Partial<ProjectEntity> = {}): Proje
         description: 'Task manager',
         managerId: 'manager-1',
         collaboratorIds: ['collab-1'],
+        createdAt: new Date('2026-01-01T00:00:00.000Z'),
+        updatedAt: new Date('2026-01-02T00:00:00.000Z'),
+        ...overrides,
+    });
+
+export const makeTaskEntity = (overrides: Partial<TaskEntity> = {}): TaskEntity =>
+    new TaskEntity({
+        id: 'task-1',
+        name: 'Diseñar API',
+        description: 'Definir endpoints',
+        status: TaskStatus.PENDING,
+        projectId: 'project-1',
         createdAt: new Date('2026-01-01T00:00:00.000Z'),
         updatedAt: new Date('2026-01-02T00:00:00.000Z'),
         ...overrides,
