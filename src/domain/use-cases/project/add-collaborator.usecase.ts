@@ -2,30 +2,30 @@ import { AddCollaboratorDto } from '../../dtos/project';
 import { ProjectEntity } from '../../entities/project';
 import { CustomError } from '../../errors/custom.error';
 import { ProjectRepository, UserRepository } from '../../repositories';
+import { ProjectAccessService } from '../../services';
 
 export interface AddCollaboratorUseCase {
     execute(dto: AddCollaboratorDto): Promise<ProjectEntity>;
 }
 
 export class AddCollaborator implements AddCollaboratorUseCase {
+    private readonly projectAccessService: ProjectAccessService;
+
     constructor(
         private readonly projectRepository: ProjectRepository,
         private readonly userRepository: UserRepository,
-    ) {}
+        projectAccessService?: ProjectAccessService,
+    ) {
+        this.projectAccessService =
+            projectAccessService ?? new ProjectAccessService(this.projectRepository);
+    }
 
     async execute(dto: AddCollaboratorDto): Promise<ProjectEntity> {
-        const project = await this.projectRepository.getById(dto.projectId);
-
-        const isManager = project.managerId === dto.requesterId;
-        const isCollaborator = project.collaboratorIds.includes(dto.requesterId);
-
-        if (!isManager && !isCollaborator) {
-            throw CustomError.notFound('Proyecto no encontrado');
-        }
-
-        if (!isManager) {
-            throw CustomError.forbidden('Solo el manager puede agregar colaboradores');
-        }
+        const project = await this.projectAccessService.getAsManager(
+            dto.projectId,
+            dto.requesterId,
+            'Solo el manager puede agregar colaboradores',
+        );
 
         if (dto.userId === project.managerId) {
             throw CustomError.badRequest('El manager ya forma parte del proyecto');

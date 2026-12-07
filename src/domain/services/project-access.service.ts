@@ -13,10 +13,14 @@ export class ProjectAccessService {
         return project;
     }
 
-    async getAsManager(projectId: string, userId: string): Promise<ProjectEntity> {
+    async getAsManager(
+        projectId: string,
+        userId: string,
+        forbiddenMessage = 'Solo el manager puede realizar esta acción',
+    ): Promise<ProjectEntity> {
         const project = await this.getAsMember(projectId, userId);
         if (!project.isManager(userId)) {
-            throw CustomError.forbidden('Solo el manager puede realizar esta acción');
+            throw CustomError.forbidden(forbiddenMessage);
         }
         return project;
     }
