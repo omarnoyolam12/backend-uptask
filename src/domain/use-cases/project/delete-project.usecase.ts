@@ -2,7 +2,12 @@ import { PasswordHasher } from '../../adapters';
 import { DeleteProjectDto } from '../../dtos/project';
 import { ProjectEntity } from '../../entities/project';
 import { CustomError } from '../../errors/custom.error';
-import { NoteRepository, ProjectRepository, TaskRepository, UserRepository } from '../../repositories';
+import {
+    NoteRepository,
+    ProjectRepository,
+    TaskRepository,
+    UserRepository,
+} from '../../repositories';
 import { ProjectAccessService } from '../../services';
 
 export interface DeleteProjectUseCase {

@@ -13,6 +13,7 @@ import { AuthRoutes } from '../../src/presentation/modules/auth/routes';
 import { UserRoutes } from '../../src/presentation/modules/user/routes';
 import { ProjectRoutes } from '../../src/presentation/modules/project/routes';
 import { TaskRoutes } from '../../src/presentation/modules/task/routes';
+import { NoteRoutes } from '../../src/presentation/modules/note/routes';
 
 export const createIntegrationTestApp = () => {
     const app = express();
@@ -54,6 +55,7 @@ export const createIntegrationTestApp = () => {
     apiRouter.use('/users', UserRoutes.routes(passwordHasher, tokenSigner, refreshTokenGenerator));
     apiRouter.use('/projects', ProjectRoutes.routes(passwordHasher));
     apiRouter.use('/projects/:projectId/tasks', TaskRoutes.routes());
+    apiRouter.use('/projects/:projectId/tasks/:taskId/notes', NoteRoutes.routes());
 
     app.use('/api', apiRouter);
 

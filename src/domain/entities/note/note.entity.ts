@@ -32,11 +32,12 @@ export class NoteEntity {
     }
 
     public static fromObject(object: Record<string, any>): NoteEntity {
-        const { id, _id, content, taskId, projectId, author, createdAt, updatedAt } = object;
+        const { id, _id, content, task, taskId, project, projectId, author, createdAt, updatedAt } =
+            object;
 
         const noteId = extractId(id ?? _id);
-        const resolvedTaskId = extractId(taskId);
-        const resolvedProjectId = extractId(projectId);
+        const resolvedTaskId = extractId(task ?? taskId);
+        const resolvedProjectId = extractId(project ?? projectId);
 
         if (!noteId) throw CustomError.internalServer('El id es requerido');
         if (!content || typeof content !== 'string') {
