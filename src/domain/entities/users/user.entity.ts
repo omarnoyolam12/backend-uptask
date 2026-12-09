@@ -1,4 +1,5 @@
 import { CustomError } from '../../errors/custom.error';
+import { extractId } from '../../helpers';
 
 export interface UserEntityOptions {
     id: string;
@@ -32,7 +33,7 @@ export class UserEntity {
     public static fromObject(object: Record<string, any>): UserEntity {
         const { id, _id, name, username, email, avatarUrl, isConfirmed, createdAt } = object;
 
-        const userId = (id || _id)?.toString();
+        const userId = extractId(id ?? _id);
         if (!userId) throw CustomError.internalServer('El id es requerido');
         if (!name) throw CustomError.internalServer('El nombre es requerido');
         if (!username) throw CustomError.internalServer('El nombre de usuario es querido');

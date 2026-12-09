@@ -1,8 +1,10 @@
 import { DeleteProject } from '../../../../../src/domain/use-cases/project/delete-project.usecase';
 import { DeleteProjectDto } from '../../../../../src/domain/dtos/project/delete-project.dto';
 import {
+    createMockNoteRepository,
     createMockPasswordHasher,
     createMockProjectRepository,
+    createMockTaskRepository,
     createMockUserRepository,
     makeProjectEntity,
     makeUserCredentialsEntity,
@@ -15,24 +17,45 @@ describe('DeleteProject UseCase', () => {
         password: 'Password1!',
     });
 
-    it('should delete project when requester is manager and password is valid', async () => {
+    it('should delete project and cascade notes -> tasks -> project when requester is manager and password is valid', async () => {
         const projectRepo = createMockProjectRepository();
         const userRepo = createMockUserRepository();
         const hasher = createMockPasswordHasher();
+        const taskRepo = createMockTaskRepository();
+        const noteRepo = createMockNoteRepository();
         const project = makeProjectEntity({ managerId: 'manager-1' });
+        const callOrder: string[] = [];
 
         projectRepo.getById.mockResolvedValue(project);
         userRepo.getCredentialsById.mockResolvedValue(
             makeUserCredentialsEntity({ id: 'manager-1', password: 'hash' }),
         );
         hasher.compare.mockResolvedValue(true);
-        projectRepo.delete.mockResolvedValue(project);
+        noteRepo.deleteByProject.mockImplementation(async () => {
+            callOrder.push('notes');
+        });
+        taskRepo.deleteByProject.mockImplementation(async () => {
+            callOrder.push('tasks');
+        });
+        projectRepo.delete.mockImplementation(async () => {
+            callOrder.push('project');
+            return project;
+        });
 
-        const result = await new DeleteProject(projectRepo, userRepo, hasher).execute(dto!);
+        const result = await new DeleteProject(
+            projectRepo,
+            userRepo,
+            hasher,
+            taskRepo,
+            noteRepo,
+        ).execute(dto!);
 
         expect(result).toBe(project);
         expect(hasher.compare).toHaveBeenCalledWith('Password1!', 'hash');
+        expect(noteRepo.deleteByProject).toHaveBeenCalledWith('project-1');
+        expect(taskRepo.deleteByProject).toHaveBeenCalledWith('project-1');
         expect(projectRepo.delete).toHaveBeenCalledWith('project-1');
+        expect(callOrder).toEqual(['notes', 'tasks', 'project']);
     });
 
     it('should throw notFound when requester is not part of the project', async () => {
@@ -46,6 +69,8 @@ describe('DeleteProject UseCase', () => {
                 projectRepo,
                 createMockUserRepository(),
                 createMockPasswordHasher(),
+                createMockTaskRepository(),
+                createMockNoteRepository(),
             ).execute(dto!),
         ).rejects.toMatchObject({ statusCode: 404, message: 'Proyecto no encontrado' });
     });
@@ -61,6 +86,8 @@ describe('DeleteProject UseCase', () => {
                 projectRepo,
                 createMockUserRepository(),
                 createMockPasswordHasher(),
+                createMockTaskRepository(),
+                createMockNoteRepository(),
             ).execute(dto!),
         ).rejects.toMatchObject({
             statusCode: 403,
@@ -78,7 +105,13 @@ describe('DeleteProject UseCase', () => {
         hasher.compare.mockResolvedValue(false);
 
         await expect(
-            new DeleteProject(projectRepo, userRepo, hasher).execute(dto!),
+            new DeleteProject(
+                projectRepo,
+                userRepo,
+                hasher,
+                createMockTaskRepository(),
+                createMockNoteRepository(),
+            ).execute(dto!),
         ).rejects.toMatchObject({ statusCode: 403, message: 'Contraseña incorrecta' });
     });
 });

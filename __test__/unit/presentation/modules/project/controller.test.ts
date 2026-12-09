@@ -2,8 +2,10 @@ import { jest } from '@jest/globals';
 import { Request, Response } from 'express';
 import { ProjectsController } from '../../../../../src/presentation/modules/project/controller';
 import {
+    createMockNoteRepository,
     createMockPasswordHasher,
     createMockProjectRepository,
+    createMockTaskRepository,
     createMockUserRepository,
     makeProjectEntity,
     makeUserCredentialsEntity,
@@ -25,13 +27,24 @@ describe('ProjectsController', () => {
     const setup = () => {
         const projectRepository = createMockProjectRepository();
         const userRepository = createMockUserRepository();
+        const taskRepository = createMockTaskRepository();
+        const noteRepository = createMockNoteRepository();
         const passwordHasher = createMockPasswordHasher();
         const controller = new ProjectsController({
             projectRepository,
             userRepository,
+            taskRepository,
+            noteRepository,
             passwordHasher,
         });
-        return { controller, projectRepository, userRepository, passwordHasher };
+        return {
+            controller,
+            projectRepository,
+            userRepository,
+            taskRepository,
+            noteRepository,
+            passwordHasher,
+        };
     };
 
     it('createProject should create project and return 201', async () => {

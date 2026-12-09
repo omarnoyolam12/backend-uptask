@@ -8,7 +8,12 @@ import {
     RemoveCollaboratorDto,
     UpdateProjectDto,
 } from '../../../domain/dtos/project';
-import { ProjectRepository, UserRepository } from '../../../domain/repositories';
+import {
+    NoteRepository,
+    ProjectRepository,
+    TaskRepository,
+    UserRepository,
+} from '../../../domain/repositories';
 import {
     AddCollaborator,
     CreateProject,
@@ -24,17 +29,23 @@ import { handleError } from '../../helpers';
 interface ProjectsControllerDependencies {
     projectRepository: ProjectRepository;
     userRepository: UserRepository;
+    taskRepository: TaskRepository;
+    noteRepository: NoteRepository;
     passwordHasher: PasswordHasher;
 }
 
 export class ProjectsController {
     private readonly projectRepository: ProjectRepository;
     private readonly userRepository: UserRepository;
+    private readonly taskRepository: TaskRepository;
+    private readonly noteRepository: NoteRepository;
     private readonly passwordHasher: PasswordHasher;
 
     constructor(dependencies: ProjectsControllerDependencies) {
         this.projectRepository = dependencies.projectRepository;
         this.userRepository = dependencies.userRepository;
+        this.taskRepository = dependencies.taskRepository;
+        this.noteRepository = dependencies.noteRepository;
         this.passwordHasher = dependencies.passwordHasher;
     }
 
@@ -115,7 +126,13 @@ export class ProjectsController {
         });
         if (error) return handleError(res, error);
 
-        new DeleteProject(this.projectRepository, this.userRepository, this.passwordHasher)
+        new DeleteProject(
+            this.projectRepository,
+            this.userRepository,
+            this.passwordHasher,
+            this.taskRepository,
+            this.noteRepository,
+        )
             .execute(deleteProjectDto!)
             .then((project) =>
                 res.status(200).json({

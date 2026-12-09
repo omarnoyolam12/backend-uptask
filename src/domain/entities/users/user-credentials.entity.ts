@@ -1,4 +1,5 @@
 import { CustomError } from '../../errors/custom.error';
+import { extractId } from '../../helpers';
 
 export interface UserCredentialsEntityOptions {
     id: string;
@@ -23,7 +24,7 @@ export class UserCredentialsEntity {
     public static fromObject(object: Record<string, any>): UserCredentialsEntity {
         const { id, _id, password, email, isConfirmed } = object;
 
-        const userId = (id || _id)?.toString();
+        const userId = extractId(id ?? _id);
         if (!userId) throw CustomError.internalServer('El ID de usuario es requerido');
         if (!password) throw CustomError.internalServer('La contraseña es requerida');
         if (!email) throw CustomError.internalServer('El email del usuario es requerido');

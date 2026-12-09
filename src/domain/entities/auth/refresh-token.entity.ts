@@ -1,4 +1,5 @@
 import { CustomError } from '../../errors/custom.error';
+import { extractId } from '../../helpers';
 
 export interface RefreshTokenEntityOptions {
     id: string;
@@ -23,8 +24,8 @@ export class RefreshTokenEntity {
     public static fromObject(object: Record<string, any>): RefreshTokenEntity {
         const { id, _id, userId, user, token, tokenHash, expiresAt } = object;
 
-        const entityId = (id || _id)?.toString();
-        const ownerId = (userId || user)?.toString();
+        const entityId = extractId(id ?? _id);
+        const ownerId = extractId(user ?? userId);
         const tokenValue = token || tokenHash;
 
         if (!entityId) throw CustomError.internalServer('El id es requerido');

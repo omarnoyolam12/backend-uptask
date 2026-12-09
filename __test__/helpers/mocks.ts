@@ -20,6 +20,7 @@ import {
 } from '../../src/domain/entities/users';
 import { ProjectEntity } from '../../src/domain/entities/project';
 import { TaskEntity, TaskStatus } from '../../src/domain/entities/task';
+import { NoteEntity } from '../../src/domain/entities/note';
 
 export const createMockUserRepository = (): jest.Mocked<UserRepository> => ({
     create: jest.fn(),
@@ -70,7 +71,13 @@ export const createMockTaskRepository = (): jest.Mocked<TaskRepository> => ({
 });
 
 export const createMockNoteRepository = (): jest.Mocked<NoteRepository> => ({
+    create: jest.fn(),
+    getByTask: jest.fn(),
+    getById: jest.fn(),
+    update: jest.fn(),
+    delete: jest.fn(),
     deleteByTask: jest.fn(),
+    deleteByProject: jest.fn(),
 });
 
 export const createMockPasswordHasher = (): jest.Mocked<PasswordHasher> => ({
@@ -146,6 +153,18 @@ export const makeTaskEntity = (overrides: Partial<TaskEntity> = {}): TaskEntity 
         description: 'Definir endpoints',
         status: TaskStatus.PENDING,
         projectId: 'project-1',
+        createdAt: new Date('2026-01-01T00:00:00.000Z'),
+        updatedAt: new Date('2026-01-02T00:00:00.000Z'),
+        ...overrides,
+    });
+
+export const makeNoteEntity = (overrides: Partial<NoteEntity> = {}): NoteEntity =>
+    new NoteEntity({
+        id: 'note-1',
+        content: 'Nota de prueba',
+        taskId: 'task-1',
+        projectId: 'project-1',
+        author: makeUserSummaryEntity({ id: 'manager-1', name: 'Manager', username: 'manager' }),
         createdAt: new Date('2026-01-01T00:00:00.000Z'),
         updatedAt: new Date('2026-01-02T00:00:00.000Z'),
         ...overrides,
