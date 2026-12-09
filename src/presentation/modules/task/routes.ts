@@ -21,9 +21,9 @@ export class TaskRoutes {
         const projectAccessService = new ProjectAccessService(projectRepository);
 
         // Temporal hasta implementar el módulo de notas
-        const noteRepository: NoteRepository = {
+        const noteRepository = {
             deleteByTask: async () => {},
-        };
+        } as unknown as NoteRepository;
 
         const controller = new TasksController({
             taskRepository,
