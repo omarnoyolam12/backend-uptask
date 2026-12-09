@@ -2,7 +2,7 @@ import { PasswordHasher } from '../../adapters';
 import { DeleteProjectDto } from '../../dtos/project';
 import { ProjectEntity } from '../../entities/project';
 import { CustomError } from '../../errors/custom.error';
-import { ProjectRepository, UserRepository } from '../../repositories';
+import { NoteRepository, ProjectRepository, TaskRepository, UserRepository } from '../../repositories';
 import { ProjectAccessService } from '../../services';
 
 export interface DeleteProjectUseCase {
@@ -16,6 +16,8 @@ export class DeleteProject implements DeleteProjectUseCase {
         private readonly projectRepository: ProjectRepository,
         private readonly userRepository: UserRepository,
         private readonly passwordHasher: PasswordHasher,
+        private readonly taskRepository: TaskRepository,
+        private readonly noteRepository: NoteRepository,
         projectAccessService?: ProjectAccessService,
     ) {
         this.projectAccessService =
@@ -38,6 +40,9 @@ export class DeleteProject implements DeleteProjectUseCase {
         if (!isValidPassword) {
             throw CustomError.forbidden('Contraseña incorrecta');
         }
+
+        await this.noteRepository.deleteByProject(dto.id);
+        await this.taskRepository.deleteByProject(dto.id);
 
         return this.projectRepository.delete(dto.id);
     }

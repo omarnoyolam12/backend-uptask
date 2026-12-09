@@ -1,12 +1,16 @@
 import { Router } from 'express';
 
-import { NoteRepository } from '../../../domain/repositories';
 import { ProjectAccessService } from '../../../domain/services';
 import {
+    NoteMongoDatasourceImpl,
     ProjectMongoDatasourceImpl,
     TaskMongoDatasourceImpl,
 } from '../../../infrastructure/datasource/mongo';
-import { ProjectRepositoryImpl, TaskRepositoryImpl } from '../../../infrastructure/repository';
+import {
+    NoteRepositoryImpl,
+    ProjectRepositoryImpl,
+    TaskRepositoryImpl,
+} from '../../../infrastructure/repository';
 import { TasksController } from './controller';
 
 export class TaskRoutes {
@@ -20,10 +24,8 @@ export class TaskRoutes {
         const projectRepository = new ProjectRepositoryImpl(projectDatasource);
         const projectAccessService = new ProjectAccessService(projectRepository);
 
-        // Temporal hasta implementar el módulo de notas
-        const noteRepository = {
-            deleteByTask: async () => {},
-        } as unknown as NoteRepository;
+        const noteDatasource = new NoteMongoDatasourceImpl();
+        const noteRepository = new NoteRepositoryImpl(noteDatasource);
 
         const controller = new TasksController({
             taskRepository,

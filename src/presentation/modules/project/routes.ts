@@ -2,10 +2,17 @@ import { Router } from 'express';
 
 import { PasswordHasher } from '../../../domain/adapters';
 import {
+    NoteMongoDatasourceImpl,
     ProjectMongoDatasourceImpl,
+    TaskMongoDatasourceImpl,
     UserMongoDatasourceImpl,
 } from '../../../infrastructure/datasource/mongo';
-import { ProjectRepositoryImpl, UserRepositoryImpl } from '../../../infrastructure/repository';
+import {
+    NoteRepositoryImpl,
+    ProjectRepositoryImpl,
+    TaskRepositoryImpl,
+    UserRepositoryImpl,
+} from '../../../infrastructure/repository';
 import { ProjectsController } from './controller';
 
 export class ProjectRoutes {
@@ -18,9 +25,17 @@ export class ProjectRoutes {
         const userDatasource = new UserMongoDatasourceImpl();
         const userRepository = new UserRepositoryImpl(userDatasource);
 
+        const taskDatasource = new TaskMongoDatasourceImpl();
+        const taskRepository = new TaskRepositoryImpl(taskDatasource);
+
+        const noteDatasource = new NoteMongoDatasourceImpl();
+        const noteRepository = new NoteRepositoryImpl(noteDatasource);
+
         const controller = new ProjectsController({
             projectRepository,
             userRepository,
+            taskRepository,
+            noteRepository,
             passwordHasher,
         });
 

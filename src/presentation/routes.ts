@@ -10,6 +10,7 @@ import { UserRoutes } from './modules/user/routes';
 import { AuthRoutes } from './modules/auth/routes';
 import { ProjectRoutes } from './modules/project/routes';
 import { TaskRoutes } from './modules/task/routes';
+import { NoteRoutes } from './modules/note/routes';
 import { envs } from '../config/envs';
 
 export class AppRoutes {
@@ -41,6 +42,7 @@ export class AppRoutes {
         router.use('/users', UserRoutes.routes(passwordHasher, tokenSigner, refreshTokenGenerator));
         router.use('/projects', ProjectRoutes.routes(passwordHasher));
         router.use('/projects/:projectId/tasks', TaskRoutes.routes());
+        router.use('/projects/:projectId/tasks/:taskId/notes', NoteRoutes.routes());
 
         return router;
     }
