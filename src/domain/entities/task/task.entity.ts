@@ -35,7 +35,7 @@ export class TaskEntity {
         const { id, _id, name, description, status, project, projectId, createdAt, updatedAt } =
             object;
 
-        const taskId = (id || _id)?.toString();
+        const taskId = extractId(id ?? _id);
         const resolvedProjectId = extractId(project ?? projectId);
 
         if (!taskId) throw CustomError.internalServer('El id es requerido');

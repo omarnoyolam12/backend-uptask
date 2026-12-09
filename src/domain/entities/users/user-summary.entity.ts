@@ -1,4 +1,5 @@
 import { CustomError } from '../../errors/custom.error';
+import { extractId } from '../../helpers';
 
 export interface UserSummaryEntityOptions {
     id: string;
@@ -23,7 +24,7 @@ export class UserSummaryEntity {
     public static fromObject(object: Record<string, any>): UserSummaryEntity {
         const { id, _id, name, username, avatarUrl } = object;
 
-        const userId = (id || _id)?.toString();
+        const userId = extractId(id ?? _id);
         if (!userId) throw CustomError.internalServer('El ID de usuario es requerido');
         if (!name) throw CustomError.internalServer('El nombre es requerido');
         if (!username) throw CustomError.internalServer('El email es requerido');

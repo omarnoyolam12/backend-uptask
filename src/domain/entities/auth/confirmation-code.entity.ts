@@ -1,4 +1,5 @@
 import { CustomError } from '../../errors/custom.error';
+import { extractId } from '../../helpers';
 
 export interface ConfirmationCodeEntityOptions {
     id: string;
@@ -23,8 +24,8 @@ export class ConfirmationCodeEntity {
     public static fromObject(object: Record<string, any>): ConfirmationCodeEntity {
         const { id, _id, userId, user, code, expiresAt } = object;
 
-        const entityId = (id || _id)?.toString();
-        const ownerId = (userId || user)?.toString();
+        const entityId = extractId(id ?? _id);
+        const ownerId = extractId(user ?? userId);
 
         if (!entityId) throw CustomError.internalServer('El id es requerido');
         if (!ownerId) throw CustomError.internalServer('El id del usuario es requerido');

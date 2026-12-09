@@ -50,7 +50,7 @@ export class ProjectEntity {
             updatedAt,
         } = object;
 
-        const projectId = (id || _id)?.toString();
+        const projectId = extractId(id ?? _id);
         const resolvedManagerId = extractId(manager);
         const resolvedCollaboratorIds = Array.isArray(collaborators)
             ? collaborators.map(extractId).filter((cid): cid is string => Boolean(cid))
