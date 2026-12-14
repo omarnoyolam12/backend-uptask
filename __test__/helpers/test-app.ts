@@ -7,7 +7,7 @@ import {
     CryptoRefreshTokenGenerator,
     JoseTokenSigner,
 } from '../../src/infrastructure/adapters';
-import { EmailSender } from '../../src/domain/adapters';
+import { EmailSender, ImageStorage } from '../../src/domain/adapters';
 import { AuthMiddleware } from '../../src/presentation/middlewares/auth.middleware';
 import { AuthRoutes } from '../../src/presentation/modules/auth/routes';
 import { UserRoutes } from '../../src/presentation/modules/user/routes';
@@ -34,6 +34,12 @@ export const createIntegrationTestApp = () => {
         expiresIn: '15m',
     });
     const refreshTokenGenerator = new CryptoRefreshTokenGenerator();
+    const imageStorage: jest.Mocked<ImageStorage> = {
+        upload: jest
+            .fn<ImageStorage['upload']>()
+            .mockResolvedValue('https://res.cloudinary.com/demo/image/upload/v1/uptask/avatars/u.jpg'),
+        delete: jest.fn<ImageStorage['delete']>().mockResolvedValue(undefined),
+    };
     const authMiddleware = new AuthMiddleware(tokenSigner);
 
     app.use(
@@ -52,7 +58,10 @@ export const createIntegrationTestApp = () => {
         AuthRoutes.routes(passwordHasher, tokenSigner, emailSender, refreshTokenGenerator),
     );
     apiRouter.use(authMiddleware.validateJWT);
-    apiRouter.use('/users', UserRoutes.routes(passwordHasher, tokenSigner, refreshTokenGenerator));
+    apiRouter.use(
+        '/users',
+        UserRoutes.routes(passwordHasher, tokenSigner, refreshTokenGenerator, imageStorage),
+    );
     apiRouter.use('/projects', ProjectRoutes.routes(passwordHasher));
     apiRouter.use('/projects/:projectId/tasks', TaskRoutes.routes());
     apiRouter.use('/projects/:projectId/tasks/:taskId/notes', NoteRoutes.routes());
@@ -62,6 +71,7 @@ export const createIntegrationTestApp = () => {
     return {
         app,
         emailSender,
+        imageStorage,
         tokenSigner,
         passwordHasher,
         refreshTokenGenerator,

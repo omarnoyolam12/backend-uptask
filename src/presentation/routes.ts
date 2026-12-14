@@ -4,6 +4,7 @@ import {
     BcryptPasswordHasher,
     ResendEmailSender,
     CryptoRefreshTokenGenerator,
+    CloudinaryImageStorage,
 } from '../infrastructure/adapters';
 import { AuthMiddleware } from './middlewares/auth.middleware';
 import { UserRoutes } from './modules/user/routes';
@@ -28,6 +29,12 @@ export class AppRoutes {
         const passwordHasher = new BcryptPasswordHasher();
         const tokenSigner = new JoseTokenSigner({ secret: envs.JWT_SECRET });
         const refreshTokenGenerator = new CryptoRefreshTokenGenerator();
+        const imageStorage = new CloudinaryImageStorage({
+            cloudName: envs.CLOUDINARY_CLOUD_NAME,
+            apiKey: envs.CLOUDINARY_API_KEY,
+            apiSecret: envs.CLOUDINARY_API_SECRET,
+            folder: 'uptask',
+        });
 
         // *Middlewares-----------------------------------------
         const authMiddleware = new AuthMiddleware(tokenSigner);
@@ -39,7 +46,10 @@ export class AppRoutes {
         );
 
         router.use(authMiddleware.validateJWT);
-        router.use('/users', UserRoutes.routes(passwordHasher, tokenSigner, refreshTokenGenerator));
+        router.use(
+            '/users',
+            UserRoutes.routes(passwordHasher, tokenSigner, refreshTokenGenerator, imageStorage),
+        );
         router.use('/projects', ProjectRoutes.routes(passwordHasher));
         router.use('/projects/:projectId/tasks', TaskRoutes.routes());
         router.use('/projects/:projectId/tasks/:taskId/notes', NoteRoutes.routes());

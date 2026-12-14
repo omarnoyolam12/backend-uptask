@@ -1,14 +1,26 @@
 import { Request, Response } from 'express';
 
 import { UserRepository, RefreshTokenRepository } from '../../../domain/repositories';
-import { SearchUserDto, UpdateProfileDto, ChangePasswordDto } from '../../../domain/dtos/users';
+import {
+    SearchUserDto,
+    UpdateProfileDto,
+    ChangePasswordDto,
+    UpdateAvatarDto,
+} from '../../../domain/dtos/users';
 import {
     GetProfile,
     UpdateProfile,
     SearchUsers,
     ChangePassword,
+    UploadAvatar,
+    DeleteAvatar,
 } from '../../../domain/use-cases/users';
-import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from '../../../domain/adapters';
+import {
+    PasswordHasher,
+    TokenSigner,
+    RefreshTokenGenerator,
+    ImageStorage,
+} from '../../../domain/adapters';
 import { handleError } from '../../helpers/handle-error';
 import { REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions } from '../../helpers';
 
@@ -18,6 +30,7 @@ interface UserControllerDependencies {
     passwordHasher: PasswordHasher;
     tokenSigner: TokenSigner;
     refreshTokenGenerator: RefreshTokenGenerator;
+    imageStorage: ImageStorage;
 }
 
 export class UserController {
@@ -26,6 +39,7 @@ export class UserController {
     private readonly passwordHasher: PasswordHasher;
     private readonly tokenSigner: TokenSigner;
     private readonly refreshTokenGenerator: RefreshTokenGenerator;
+    private readonly imageStorage: ImageStorage;
 
     constructor(dependencies: UserControllerDependencies) {
         this.userRepository = dependencies.userRepository;
@@ -33,6 +47,7 @@ export class UserController {
         this.passwordHasher = dependencies.passwordHasher;
         this.tokenSigner = dependencies.tokenSigner;
         this.refreshTokenGenerator = dependencies.refreshTokenGenerator;
+        this.imageStorage = dependencies.imageStorage;
     }
 
     public getProfile = (req: Request, res: Response) => {
@@ -112,6 +127,48 @@ export class UserController {
                     data: { accessToken },
                 });
             })
+            .catch((error) => handleError(res, error));
+    };
+
+    public uploadAvatar = (req: Request, res: Response) => {
+        const file = req.file
+            ? {
+                  buffer: req.file.buffer,
+                  mimeType: req.file.mimetype,
+                  size: req.file.size,
+              }
+            : undefined;
+
+        const [error, updateAvatarDto] = UpdateAvatarDto.create({
+            id: req.userId,
+            file,
+        });
+        if (error) return handleError(res, error);
+
+        new UploadAvatar(this.userRepository, this.imageStorage)
+            .execute(updateAvatarDto!)
+            .then((user) =>
+                res.json({
+                    ok: true,
+                    status: 200,
+                    message: 'Foto de perfil actualizada correctamente',
+                    data: user,
+                }),
+            )
+            .catch((error) => handleError(res, error));
+    };
+
+    public deleteAvatar = (req: Request, res: Response) => {
+        new DeleteAvatar(this.userRepository, this.imageStorage)
+            .execute(req.userId!)
+            .then((user) =>
+                res.json({
+                    ok: true,
+                    status: 200,
+                    message: 'Foto de perfil eliminada correctamente',
+                    data: user,
+                }),
+            )
             .catch((error) => handleError(res, error));
     };
 }

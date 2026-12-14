@@ -9,6 +9,7 @@ import {
 } from '../../src/domain/repositories';
 import {
     EmailSender,
+    ImageStorage,
     PasswordHasher,
     RefreshTokenGenerator,
     TokenSigner,
@@ -32,8 +33,14 @@ export const createMockUserRepository = (): jest.Mocked<UserRepository> => ({
     getCredentialsByEmail: jest.fn(),
     getCredentialsById: jest.fn(),
     update: jest.fn(),
+    updateAvatar: jest.fn(),
     updatePassword: jest.fn(),
     markAsConfirmed: jest.fn(),
+});
+
+export const createMockImageStorage = (): jest.Mocked<ImageStorage> => ({
+    upload: jest.fn(),
+    delete: jest.fn(),
 });
 
 export const createMockConfirmationCodeRepository =

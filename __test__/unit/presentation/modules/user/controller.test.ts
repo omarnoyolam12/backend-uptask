@@ -7,6 +7,7 @@ import {
 } from '../../../../../src/presentation/helpers';
 import { RefreshTokenEntity } from '../../../../../src/domain/entities/auth/refresh-token.entity';
 import {
+    createMockImageStorage,
     createMockPasswordHasher,
     createMockRefreshTokenGenerator,
     createMockRefreshTokenRepository,
@@ -39,6 +40,7 @@ describe('UserController', () => {
         const passwordHasher = createMockPasswordHasher();
         const tokenSigner = createMockTokenSigner();
         const refreshTokenGenerator = createMockRefreshTokenGenerator();
+        const imageStorage = createMockImageStorage();
 
         const controller = new UserController({
             userRepository,
@@ -46,6 +48,7 @@ describe('UserController', () => {
             passwordHasher,
             tokenSigner,
             refreshTokenGenerator,
+            imageStorage,
         });
 
         return {
@@ -55,6 +58,7 @@ describe('UserController', () => {
             passwordHasher,
             tokenSigner,
             refreshTokenGenerator,
+            imageStorage,
         };
     };
 
