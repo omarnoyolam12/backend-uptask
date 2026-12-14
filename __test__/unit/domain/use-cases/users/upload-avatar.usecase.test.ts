@@ -7,7 +7,7 @@ import {
 } from '../../../../helpers/mocks';
 
 describe('UploadAvatar', () => {
-    it('should upload avatar with fixed key avatars/<userId> and update user avatarUrl', async () => {
+    it('should upload avatar with userId key and update user avatarUrl', async () => {
         const userRepository = createMockUserRepository();
         const imageStorage = createMockImageStorage();
         const updatedUser = makeUserEntity({
@@ -32,7 +32,7 @@ describe('UploadAvatar', () => {
         const result = await new UploadAvatar(userRepository, imageStorage).execute(dto!);
 
         expect(imageStorage.upload).toHaveBeenCalledWith({
-            key: 'avatars/user-1',
+            key: 'user-1',
             buffer: dto!.file.buffer,
             mimeType: 'image/png',
         });

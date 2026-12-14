@@ -7,10 +7,15 @@ import {
 import { createIntegrationTestApp } from '../../../../helpers/test-app';
 
 describe('UserRoutes Integration (/api/users)', () => {
-    const { app, emailSender } = createIntegrationTestApp();
+    let app: ReturnType<typeof createIntegrationTestApp>['app'];
+    let emailSender: ReturnType<typeof createIntegrationTestApp>['emailSender'];
 
     beforeAll(async () => {
         await connectTestMongo();
+    });
+
+    beforeEach(() => {
+        ({ app, emailSender } = createIntegrationTestApp());
     });
 
     afterEach(async () => {

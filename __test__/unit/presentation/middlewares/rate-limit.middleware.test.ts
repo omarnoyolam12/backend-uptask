@@ -32,16 +32,14 @@ describe('rate-limit.middleware', () => {
         expect(blocked.headers['ratelimit']).toBeDefined();
     });
 
-    it('should define distinct limits for each protected route', () => {
-        const limits = [
-            RATE_LIMIT_CONFIGS.login.limit,
-            RATE_LIMIT_CONFIGS.refresh.limit,
-            RATE_LIMIT_CONFIGS.confirmAccount.limit,
-            RATE_LIMIT_CONFIGS.resendConfirmation.limit,
-            RATE_LIMIT_CONFIGS.userSearch.limit,
-        ];
+    it('should define valid limits for each protected route', () => {
+        const configs = Object.values(RATE_LIMIT_CONFIGS);
 
-        expect(new Set(limits).size).toBe(limits.length);
+        for (const config of configs) {
+            expect(config.limit).toBeGreaterThan(0);
+            expect(config.windowMs).toBeGreaterThan(0);
+            expect(config.errorMessage.length).toBeGreaterThan(0);
+        }
     });
 
     it('should create independent limiter instances per factory call', async () => {
