@@ -11,6 +11,7 @@ export abstract class UserDatasource {
     abstract getCredentialsByEmail(email: string): Promise<UserCredentialsEntity | null>;
     abstract getCredentialsById(id: string): Promise<UserCredentialsEntity>;
     abstract update(dto: UpdateProfileDto): Promise<UserEntity>;
+    abstract updateAvatar(id: string, avatarUrl: string | null): Promise<UserEntity>;
     abstract updatePassword(id: string, passwordHash: string): Promise<void>;
     abstract markAsConfirmed(id: string): Promise<UserEntity>;
 }

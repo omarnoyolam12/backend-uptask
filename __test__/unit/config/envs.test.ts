@@ -20,6 +20,9 @@ describe('envs', () => {
         process.env.JWT_SECRET = 'secret';
         process.env.EMAIL_API_KEY = 're_key';
         process.env.FRONTEND_URL = 'http://localhost:5173///';
+        process.env.CLOUDINARY_CLOUD_NAME = 'demo_cloud';
+        process.env.CLOUDINARY_API_KEY = 'cloud_key';
+        process.env.CLOUDINARY_API_SECRET = 'cloud_secret';
 
         const { envs } = await import('../../../src/config/envs');
 
@@ -31,6 +34,9 @@ describe('envs', () => {
             JWT_SECRET: 'secret',
             EMAIL_API_KEY: 're_key',
             FRONTEND_URL: 'http://localhost:5173',
+            CLOUDINARY_CLOUD_NAME: 'demo_cloud',
+            CLOUDINARY_API_KEY: 'cloud_key',
+            CLOUDINARY_API_SECRET: 'cloud_secret',
         });
     });
 

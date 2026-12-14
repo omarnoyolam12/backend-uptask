@@ -17,6 +17,7 @@ import {
     RefreshTokenGenerator,
 } from '../../../domain/adapters';
 import { AuthController } from './controller';
+import { createAuthRateLimiters } from '../../middlewares/rate-limit.middleware';
 
 export class AuthRoutes {
     static routes(
@@ -26,6 +27,9 @@ export class AuthRoutes {
         refreshTokenGenerator: RefreshTokenGenerator,
     ): Router {
         const router = Router();
+
+        const { loginLimiter, refreshLimiter, confirmAccountLimiter, resendConfirmationLimiter } =
+            createAuthRateLimiters();
 
         const userDatasource = new UserMongoDatasourceImpl();
         const userRepository = new UserRepositoryImpl(userDatasource);
@@ -49,10 +53,14 @@ export class AuthRoutes {
         });
 
         router.post('/register', authController.register);
-        router.post('/confirm-account', authController.confirmAccount);
-        router.post('/resend-confirmation', authController.resendConfirmation);
-        router.post('/login', authController.login);
-        router.post('/refresh', authController.refreshSession);
+        router.post('/confirm-account', confirmAccountLimiter, authController.confirmAccount);
+        router.post(
+            '/resend-confirmation',
+            resendConfirmationLimiter,
+            authController.resendConfirmation,
+        );
+        router.post('/login', loginLimiter, authController.login);
+        router.post('/refresh', refreshLimiter, authController.refreshSession);
         router.post('/logout', authController.logout);
 
         return router;

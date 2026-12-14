@@ -122,6 +122,26 @@ export class UserMongoDatasourceImpl implements UserDatasource {
         return UserEntity.fromObject(updatedUser);
     }
 
+    async updateAvatar(id: string, avatarUrl: string | null): Promise<UserEntity> {
+        if (!isValidObjectId(id)) {
+            throw CustomError.badRequest('ID de usuario no válido');
+        }
+
+        const updatedUser = await UserModel.findByIdAndUpdate(
+            id,
+            avatarUrl === null ? { $unset: { avatarUrl: 1 } } : { $set: { avatarUrl } },
+            {
+                returnDocument: 'after',
+            },
+        ).lean();
+
+        if (!updatedUser) {
+            throw CustomError.notFound('Usuario no encontrado');
+        }
+
+        return UserEntity.fromObject(updatedUser);
+    }
+
     async updatePassword(id: string, passwordHash: string): Promise<void> {
         if (!isValidObjectId(id)) {
             throw CustomError.badRequest('ID de usuario no válido');

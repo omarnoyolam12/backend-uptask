@@ -60,8 +60,9 @@ describe('CloudinaryImageStorage', () => {
         expect(url).toBe('https://cdn.example.com/avatar.png');
         expect(mockUploadStream).toHaveBeenCalledWith(
             {
-                public_id: 'avatars/user-1',
+                public_id: 'uptask/avatars/user-1',
                 overwrite: true,
+                invalidate: true,
                 resource_type: 'image',
             },
             expect.any(Function),
@@ -91,7 +92,7 @@ describe('CloudinaryImageStorage', () => {
 
         await expect(
             storage.upload({ key: 'k', buffer: Buffer.from('x'), mimeType: 'image/png' }),
-        ).rejects.toThrow('Cloudinary upload failed');
+        ).rejects.toThrow('Error al subir la imagen a Cloudinary');
     });
 
     it('should delete image by key', async () => {
@@ -100,6 +101,9 @@ describe('CloudinaryImageStorage', () => {
 
         await storage.delete('avatars/user-1');
 
-        expect(mockDestroy).toHaveBeenCalledWith('avatars/user-1', { resource_type: 'image' });
+        expect(mockDestroy).toHaveBeenCalledWith('uptask/avatars/user-1', {
+            resource_type: 'image',
+            invalidate: true,
+        });
     });
 });

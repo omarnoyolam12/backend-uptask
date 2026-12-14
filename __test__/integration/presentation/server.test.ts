@@ -47,4 +47,8 @@ describe('Server & AppRoutes Integration', () => {
         expect(res.status).toBe(400);
         expect(res.body).toEqual({ error: 'El email no tiene un formato válido' });
     });
+
+    it('should configure trust proxy to 1 for real client IP behind reverse proxy', () => {
+        expect(server.app.get('trust proxy')).toBe(1);
+    });
 });

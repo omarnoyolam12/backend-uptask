@@ -9,4 +9,7 @@ export const envs = {
     JWT_SECRET: env.get('JWT_SECRET').required().asString(),
     EMAIL_API_KEY: env.get('EMAIL_API_KEY').required().asString(),
     FRONTEND_URL: env.get('FRONTEND_URL').required().asString().replace(/\/+$/, ''),
+    CLOUDINARY_CLOUD_NAME: env.get('CLOUDINARY_CLOUD_NAME').default('').asString(),
+    CLOUDINARY_API_KEY: env.get('CLOUDINARY_API_KEY').default('').asString(),
+    CLOUDINARY_API_SECRET: env.get('CLOUDINARY_API_SECRET').default('').asString(),
 };

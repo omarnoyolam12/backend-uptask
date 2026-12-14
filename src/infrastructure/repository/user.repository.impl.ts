@@ -33,6 +33,9 @@ export class UserRepositoryImpl implements UserRepository {
     update(dto: UpdateProfileDto): Promise<UserEntity> {
         return this.datasource.update(dto);
     }
+    updateAvatar(id: string, avatarUrl: string | null): Promise<UserEntity> {
+        return this.datasource.updateAvatar(id, avatarUrl);
+    }
     updatePassword(id: string, passwordHash: string): Promise<void> {
         return this.datasource.updatePassword(id, passwordHash);
     }
