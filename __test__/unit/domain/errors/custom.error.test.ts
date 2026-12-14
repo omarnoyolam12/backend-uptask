@@ -33,6 +33,12 @@ describe('CustomError', () => {
         expect(error.message).toBe('Conflicto');
     });
 
+    it('should create a 429 tooManyRequests error', () => {
+        const error = CustomError.tooManyRequests('Demasiadas peticiones');
+        expect(error.statusCode).toBe(429);
+        expect(error.message).toBe('Demasiadas peticiones');
+    });
+
     it('should create a 500 internalServer error', () => {
         const error = CustomError.internalServer('Error interno');
         expect(error.statusCode).toBe(500);

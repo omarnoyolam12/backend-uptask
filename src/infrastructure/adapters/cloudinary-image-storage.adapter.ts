@@ -12,7 +12,12 @@ export interface CloudinaryImageStorageOptions {
 export class CloudinaryImageStorage implements ImageStorage {
     private readonly folder: string;
 
-    constructor({ cloudName, apiKey, apiSecret, folder = 'uptask' }: CloudinaryImageStorageOptions) {
+    constructor({
+        cloudName,
+        apiKey,
+        apiSecret,
+        folder = 'uptask',
+    }: CloudinaryImageStorageOptions) {
         this.folder = folder.replace(/^\/+|\/+$/g, '');
 
         cloudinary.config({

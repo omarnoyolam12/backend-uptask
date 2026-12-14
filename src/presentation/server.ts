@@ -25,6 +25,9 @@ export class Server {
     }
 
     async start() {
+        // *Proxy----------------------------------------------
+        this.app.set('trust proxy', 1);
+
         // *Middelware-----------------------------------------
         this.app.use(
             cors({

@@ -13,6 +13,7 @@ import {
     ImageStorage,
 } from '../../../domain/adapters';
 import { uploadAvatarMiddleware } from '../../middlewares/upload.middleware';
+import { createUserRateLimiters } from '../../middlewares/rate-limit.middleware';
 
 export class UserRoutes {
     static routes(
@@ -22,6 +23,7 @@ export class UserRoutes {
         imageStorage: ImageStorage,
     ): Router {
         const router = Router();
+        const { searchUsersLimiter } = createUserRateLimiters();
 
         const userDatasource = new UserMongoDatasourceImpl();
         const userRepository = new UserRepositoryImpl(userDatasource);
@@ -43,7 +45,7 @@ export class UserRoutes {
         router.put('/me/avatar', uploadAvatarMiddleware, controller.uploadAvatar);
         router.delete('/me/avatar', controller.deleteAvatar);
         router.put('/me/password', controller.changePassword);
-        router.get('/search/:query', controller.searchUser);
+        router.get('/search/:query', searchUsersLimiter, controller.searchUser);
 
         return router;
     }

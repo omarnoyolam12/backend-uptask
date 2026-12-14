@@ -17,6 +17,7 @@ import { NoteRoutes } from '../../src/presentation/modules/note/routes';
 
 export const createIntegrationTestApp = () => {
     const app = express();
+    app.set('trust proxy', 1);
 
     const emailSender: jest.Mocked<EmailSender> = {
         send: jest.fn<EmailSender['send']>().mockResolvedValue(undefined),
@@ -37,7 +38,9 @@ export const createIntegrationTestApp = () => {
     const imageStorage: jest.Mocked<ImageStorage> = {
         upload: jest
             .fn<ImageStorage['upload']>()
-            .mockResolvedValue('https://res.cloudinary.com/demo/image/upload/v1/uptask/avatars/u.jpg'),
+            .mockResolvedValue(
+                'https://res.cloudinary.com/demo/image/upload/v1/uptask/avatars/u.jpg',
+            ),
         delete: jest.fn<ImageStorage['delete']>().mockResolvedValue(undefined),
     };
     const authMiddleware = new AuthMiddleware(tokenSigner);

@@ -15,7 +15,9 @@ describe('UploadAvatar', () => {
             avatarUrl: 'https://cdn.example.com/v1/uptask/avatars/user-1.png',
         });
 
-        imageStorage.upload.mockResolvedValue('https://cdn.example.com/v1/uptask/avatars/user-1.png');
+        imageStorage.upload.mockResolvedValue(
+            'https://cdn.example.com/v1/uptask/avatars/user-1.png',
+        );
         userRepository.updateAvatar.mockResolvedValue(updatedUser);
 
         const [, dto] = UpdateAvatarDto.create({
