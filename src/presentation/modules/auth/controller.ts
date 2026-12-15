@@ -3,6 +3,7 @@ import { Request, Response } from 'express';
 import {
     UserRepository,
     ConfirmationCodeRepository,
+    PasswordResetCodeRepository,
     RefreshTokenRepository,
 } from '../../../domain/repositories';
 import {
@@ -12,6 +13,8 @@ import {
     LoginDto,
     RefreshSessionDto,
     LogoutDto,
+    ForgotPasswordDto,
+    ResetPasswordDto,
 } from '../../../domain/dtos/auth';
 import {
     Register,
@@ -20,6 +23,8 @@ import {
     Login,
     RefreshSession,
     Logout,
+    RequestPasswordReset,
+    ResetPassword,
 } from '../../../domain/use-cases/auth';
 import {
     PasswordHasher,
@@ -32,6 +37,7 @@ import { handleError, REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions } fro
 interface AuthControllerDependecies {
     userRepository: UserRepository;
     confirmationCodeRepository: ConfirmationCodeRepository;
+    passwordResetCodeRepository: PasswordResetCodeRepository;
     refreshTokenRepository: RefreshTokenRepository;
     passwordHasher: PasswordHasher;
     tokenSigner: TokenSigner;
@@ -42,6 +48,7 @@ interface AuthControllerDependecies {
 export class AuthController {
     private readonly userRepository: UserRepository;
     private readonly confirmationCodeRepository: ConfirmationCodeRepository;
+    private readonly passwordResetCodeRepository: PasswordResetCodeRepository;
     private readonly refreshTokenRepository: RefreshTokenRepository;
     private readonly passwordHasher: PasswordHasher;
     private readonly tokenSigner: TokenSigner;
@@ -51,6 +58,7 @@ export class AuthController {
     constructor(dependencies: AuthControllerDependecies) {
         this.userRepository = dependencies.userRepository;
         this.confirmationCodeRepository = dependencies.confirmationCodeRepository;
+        this.passwordResetCodeRepository = dependencies.passwordResetCodeRepository;
         this.refreshTokenRepository = dependencies.refreshTokenRepository;
         this.passwordHasher = dependencies.passwordHasher;
         this.tokenSigner = dependencies.tokenSigner;
@@ -182,6 +190,48 @@ export class AuthController {
                     message: 'Sesión cerrada exitosamente',
                 });
             })
+            .catch((error) => handleError(res, error));
+    };
+
+    public forgotPassword = (req: Request, res: Response) => {
+        const [error, forgotPasswordDto] = ForgotPasswordDto.create(req.body);
+        if (error) return handleError(res, error);
+
+        new RequestPasswordReset(
+            this.userRepository,
+            this.passwordResetCodeRepository,
+            this.emailSender,
+        )
+            .execute(forgotPasswordDto!)
+            .then(() =>
+                res.status(200).json({
+                    success: true,
+                    status: 200,
+                    message:
+                        'Si el correo está registrado, recibirás un código para restablecer tu contraseña',
+                }),
+            )
+            .catch((error) => handleError(res, error));
+    };
+
+    public resetPassword = (req: Request, res: Response) => {
+        const [error, resetPasswordDto] = ResetPasswordDto.create(req.body);
+        if (error) return handleError(res, error);
+
+        new ResetPassword(
+            this.userRepository,
+            this.passwordResetCodeRepository,
+            this.passwordHasher,
+            this.refreshTokenRepository,
+        )
+            .execute(resetPasswordDto!)
+            .then(() =>
+                res.status(200).json({
+                    success: true,
+                    status: 200,
+                    message: 'Contraseña restablecida exitosamente',
+                }),
+            )
             .catch((error) => handleError(res, error));
     };
 }
