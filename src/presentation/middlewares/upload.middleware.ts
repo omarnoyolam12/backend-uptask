@@ -1,5 +1,9 @@
 import multer from 'multer';
 import { NextFunction, Request, Response } from 'express';
+import {
+    ALLOWED_AVATAR_MIME_TYPES,
+    MAX_AVATAR_SIZE_BYTES,
+} from '../../domain/constants/avatar.constants';
 import { CustomError } from '../../domain/errors/custom.error';
 import { handleError } from '../helpers/handle-error';
 
@@ -12,8 +16,7 @@ declare global {
     }
 }
 
-const MAX_AVATAR_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB
-const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const ALLOWED_MIME_TYPES = new Set<string>(ALLOWED_AVATAR_MIME_TYPES);
 
 const upload = multer({
     storage: multer.memoryStorage(),
