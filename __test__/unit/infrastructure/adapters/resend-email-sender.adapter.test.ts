@@ -96,4 +96,18 @@ describe('ResendEmailSender', () => {
             }),
         );
     });
+
+    it('should send password reset email with rendered template', async () => {
+        const sender = new ResendEmailSender({ apiKey: 're_123', from: 'from@example.com' });
+
+        await sender.sendPasswordResetEmail('user@example.com', 'Omar', '987654');
+
+        expect(mockEmailsSend).toHaveBeenCalledWith(
+            expect.objectContaining({
+                to: 'user@example.com',
+                subject: 'Restablece tu contraseña - UpTask',
+                html: expect.stringContaining('987654'),
+            }),
+        );
+    });
 });

@@ -6,6 +6,7 @@ export interface OtpEmailLayoutOptions {
     code: string;
     noticeHtml: string;
     confirmUrl?: string;
+    manualHint?: string;
 }
 
 export const escapeHtml = (value: string): string =>
@@ -24,6 +25,7 @@ export const buildOtpEmailLayout = ({
     code,
     noticeHtml,
     confirmUrl,
+    manualHint = 'Ingresa este código en la aplicación para confirmar tu cuenta.',
 }: OtpEmailLayoutOptions): string => {
     const safeName = escapeHtml(name);
     const safeCode = escapeHtml(code);
@@ -46,7 +48,7 @@ export const buildOtpEmailLayout = ({
         : `
             <tr>
                 <td align="center" style="padding-top: 14px; font-size: 12px; line-height: 18px; font-weight: 500; color: #5a5b67;">
-                    Ingresa este código en la aplicación para confirmar tu cuenta.
+                    ${escapeHtml(manualHint)}
                 </td>
             </tr>
         `;

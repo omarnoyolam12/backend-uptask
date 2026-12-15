@@ -1,7 +1,5 @@
 import { z } from 'zod';
-
-const MAX_AVATAR_SIZE_BYTES = 2 * 1024 * 1024;
-const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
+import { ALLOWED_AVATAR_MIME_TYPES, MAX_AVATAR_SIZE_BYTES } from '../../constants/avatar.constants';
 
 export interface AvatarFileInput {
     buffer: Buffer;
@@ -16,7 +14,7 @@ const updateAvatarSchema = z.object({
             buffer: z.custom<Buffer>((val) => Buffer.isBuffer(val) && val.length > 0, {
                 message: 'El archivo de imagen es requerido',
             }),
-            mimeType: z.enum(ALLOWED_MIME_TYPES, {
+            mimeType: z.enum(ALLOWED_AVATAR_MIME_TYPES, {
                 error: 'Formato de imagen no permitido. Usa JPG, PNG o WEBP',
             }),
             size: z

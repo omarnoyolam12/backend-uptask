@@ -1,6 +1,7 @@
 import { Resend } from 'resend';
 import { EmailSender, SendEmailOptions } from '../../domain/adapters/email-sender.adapter';
 import { confirmationCodeTemplate } from '../email/templates/confirmation-code.template';
+import { passwordResetCodeTemplate } from '../email/templates/password-reset-code.template';
 import { resendConfirmationCodeTemplate } from '../email/templates/resend-confirmation-code.template';
 
 export interface ResendEmailSenderOptions {
@@ -51,6 +52,16 @@ export class ResendEmailSender implements EmailSender {
         await this.send({
             to,
             subject: 'Tu nuevo código de confirmación - UpTask',
+            html,
+        });
+    }
+
+    async sendPasswordResetEmail(to: string, name: string, code: string): Promise<void> {
+        const html = passwordResetCodeTemplate({ name, code });
+
+        await this.send({
+            to,
+            subject: 'Restablece tu contraseña - UpTask',
             html,
         });
     }

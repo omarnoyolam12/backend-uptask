@@ -17,6 +17,7 @@ describe('AuthRoutes Integration (/api/auth)', () => {
         await clearTestMongo();
         emailSender.sendConfirmationEmail.mockClear();
         emailSender.sendResendConfirmationEmail.mockClear();
+        emailSender.sendPasswordResetEmail.mockClear();
     });
 
     afterAll(async () => {
@@ -144,5 +145,76 @@ describe('AuthRoutes Integration (/api/auth)', () => {
         });
         expect(trimmedRes.status).toBe(200);
         expect(trimmedRes.body.data.email).toBe('ana@example.com');
+    });
+
+    it('should complete forgot-password and reset-password flow and revoke active sessions', async () => {
+        const { app: resetApp, emailSender: resetEmailSender } = createIntegrationTestApp();
+
+        // Unregistered email still returns 200 without sending email
+        const unknownRes = await request(resetApp)
+            .post('/api/auth/forgot-password')
+            .send({ email: 'unknown@example.com' });
+        expect(unknownRes.status).toBe(200);
+        expect(resetEmailSender.sendPasswordResetEmail).not.toHaveBeenCalled();
+
+        // Register confirmed user and login to create an active refresh session
+        await request(resetApp).post('/api/auth/register').send(userPayload);
+        const confirmCode = resetEmailSender.sendConfirmationEmail.mock.calls[0][2];
+        await request(resetApp)
+            .post('/api/auth/confirm-account')
+            .send({ email: userPayload.email, code: confirmCode });
+
+        const loginRes = await request(resetApp).post('/api/auth/login').send({
+            email: userPayload.email,
+            password: userPayload.password,
+        });
+        const loginCookies = loginRes.headers['set-cookie'] as unknown as string[];
+        const refreshCookie = loginCookies.find((c) => c.startsWith('refreshToken='));
+        expect(refreshCookie).toBeDefined();
+
+        // Request password reset
+        const forgotRes = await request(resetApp)
+            .post('/api/auth/forgot-password')
+            .send({ email: userPayload.email });
+        expect(forgotRes.status).toBe(200);
+        expect(resetEmailSender.sendPasswordResetEmail).toHaveBeenCalledTimes(1);
+
+        const resetCode = resetEmailSender.sendPasswordResetEmail.mock.calls[0][2];
+
+        // Wrong code returns 400
+        const wrongCode = resetCode === '000000' ? '111111' : '000000';
+        const wrongResetRes = await request(resetApp).post('/api/auth/reset-password').send({
+            email: userPayload.email,
+            code: wrongCode,
+            newPassword: 'NewPassword1!',
+        });
+        expect(wrongResetRes.status).toBe(400);
+
+        // Valid code resets password and revokes refresh sessions
+        const resetRes = await request(resetApp).post('/api/auth/reset-password').send({
+            email: userPayload.email,
+            code: resetCode,
+            newPassword: 'NewPassword1!',
+        });
+        expect(resetRes.status).toBe(200);
+
+        // Old refresh token is revoked
+        const refreshAfterReset = await request(resetApp)
+            .post('/api/auth/refresh')
+            .set('Cookie', refreshCookie!);
+        expect(refreshAfterReset.status).toBe(401);
+
+        // Old password fails, new password succeeds
+        const oldPassLogin = await request(resetApp).post('/api/auth/login').send({
+            email: userPayload.email,
+            password: userPayload.password,
+        });
+        expect(oldPassLogin.status).toBe(401);
+
+        const newPassLogin = await request(resetApp).post('/api/auth/login').send({
+            email: userPayload.email,
+            password: 'NewPassword1!',
+        });
+        expect(newPassLogin.status).toBe(200);
     });
 });

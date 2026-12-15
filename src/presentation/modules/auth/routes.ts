@@ -3,11 +3,13 @@ import { Router } from 'express';
 import {
     UserMongoDatasourceImpl,
     ConfirmationCodeMongoDatasourceImpl,
+    PasswordResetCodeMongoDatasourceImpl,
     RefreshTokenMongoDatasourceImpl,
 } from '../../../infrastructure/datasource/mongo';
 import {
     UserRepositoryImpl,
     ConfirmationCodeRepositoryImpl,
+    PasswordResetCodeRepositoryImpl,
     RefreshTokenRepositoryImpl,
 } from '../../../infrastructure/repository';
 import {
@@ -28,8 +30,13 @@ export class AuthRoutes {
     ): Router {
         const router = Router();
 
-        const { loginLimiter, refreshLimiter, confirmAccountLimiter, resendConfirmationLimiter } =
-            createAuthRateLimiters();
+        const {
+            loginLimiter,
+            refreshLimiter,
+            confirmAccountLimiter,
+            resendConfirmationLimiter,
+            resetPasswordLimiter,
+        } = createAuthRateLimiters();
 
         const userDatasource = new UserMongoDatasourceImpl();
         const userRepository = new UserRepositoryImpl(userDatasource);
@@ -39,12 +46,18 @@ export class AuthRoutes {
             confirmationCodeDatasource,
         );
 
+        const passwordResetCodeDatasource = new PasswordResetCodeMongoDatasourceImpl();
+        const passwordResetCodeRepository = new PasswordResetCodeRepositoryImpl(
+            passwordResetCodeDatasource,
+        );
+
         const refreshTokenDatasource = new RefreshTokenMongoDatasourceImpl();
         const refreshTokenRepository = new RefreshTokenRepositoryImpl(refreshTokenDatasource);
 
         const authController = new AuthController({
             userRepository,
             confirmationCodeRepository,
+            passwordResetCodeRepository,
             refreshTokenRepository,
             passwordHasher,
             tokenSigner,
@@ -62,6 +75,8 @@ export class AuthRoutes {
         router.post('/login', loginLimiter, authController.login);
         router.post('/refresh', refreshLimiter, authController.refreshSession);
         router.post('/logout', authController.logout);
+        router.post('/forgot-password', authController.forgotPassword);
+        router.post('/reset-password', resetPasswordLimiter, authController.resetPassword);
 
         return router;
     }

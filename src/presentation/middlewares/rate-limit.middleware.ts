@@ -31,6 +31,12 @@ export const RATE_LIMIT_CONFIGS = {
         errorMessage:
             'Demasiadas solicitudes de reenvío de código. Intenta de nuevo en 15 minutos.',
     },
+    resetPassword: {
+        windowMs: 15 * 60 * 1000,
+        limit: 5,
+        errorMessage:
+            'Demasiados intentos de restablecimiento de contraseña. Intenta de nuevo en 15 minutos.',
+    },
     userSearch: {
         windowMs: 60 * 1000,
         limit: 20,
@@ -58,6 +64,7 @@ export const createAuthRateLimiters = () => ({
     refreshLimiter: createRateLimiter(RATE_LIMIT_CONFIGS.refresh),
     confirmAccountLimiter: createRateLimiter(RATE_LIMIT_CONFIGS.confirmAccount),
     resendConfirmationLimiter: createRateLimiter(RATE_LIMIT_CONFIGS.resendConfirmation),
+    resetPasswordLimiter: createRateLimiter(RATE_LIMIT_CONFIGS.resetPassword),
 });
 
 export const createUserRateLimiters = () => ({
