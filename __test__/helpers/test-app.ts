@@ -27,6 +27,9 @@ export const createIntegrationTestApp = () => {
         sendResendConfirmationEmail: jest
             .fn<EmailSender['sendResendConfirmationEmail']>()
             .mockResolvedValue(undefined),
+        sendPasswordResetEmail: jest
+            .fn<EmailSender['sendPasswordResetEmail']>()
+            .mockResolvedValue(undefined),
     };
 
     const passwordHasher = new BcryptPasswordHasher(4);

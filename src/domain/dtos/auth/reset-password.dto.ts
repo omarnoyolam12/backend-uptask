@@ -13,10 +13,7 @@ const resetPasswordSchema = z.object({
         .regex(/[A-Z]/, 'La nueva contraseña debe contener al menos una letra mayúscula')
         .regex(/[a-z]/, 'La nueva contraseña debe contener al menos una letra minúscula')
         .regex(/[0-9]/, 'La nueva contraseña debe contener al menos un número')
-        .regex(
-            /[^A-Za-z0-9]/,
-            'La nueva contraseña debe contener al menos un carácter especial',
-        ),
+        .regex(/[^A-Za-z0-9]/, 'La nueva contraseña debe contener al menos un carácter especial'),
 });
 
 export class ResetPasswordDto {

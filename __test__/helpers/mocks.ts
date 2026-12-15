@@ -2,6 +2,7 @@ import { jest } from '@jest/globals';
 import {
     ConfirmationCodeRepository,
     NoteRepository,
+    PasswordResetCodeRepository,
     ProjectRepository,
     RefreshTokenRepository,
     TaskRepository,
@@ -47,6 +48,14 @@ export const createMockConfirmationCodeRepository =
     (): jest.Mocked<ConfirmationCodeRepository> => ({
         save: jest.fn(),
         findByUser: jest.fn(),
+        deleteByUser: jest.fn(),
+    });
+
+export const createMockPasswordResetCodeRepository =
+    (): jest.Mocked<PasswordResetCodeRepository> => ({
+        save: jest.fn(),
+        findByUser: jest.fn(),
+        incrementAttempts: jest.fn(),
         deleteByUser: jest.fn(),
     });
 
@@ -106,6 +115,7 @@ export const createMockEmailSender = (): jest.Mocked<EmailSender> => ({
     send: jest.fn(),
     sendConfirmationEmail: jest.fn(),
     sendResendConfirmationEmail: jest.fn(),
+    sendPasswordResetEmail: jest.fn(),
 });
 
 export const makeUserEntity = (overrides: Partial<UserEntity> = {}): UserEntity =>

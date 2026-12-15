@@ -6,11 +6,13 @@ import {
     refreshTokenCookieOptions,
 } from '../../../../../src/presentation/helpers';
 import { ConfirmationCodeEntity } from '../../../../../src/domain/entities/auth/confirmation-code.entity';
+import { PasswordResetCodeEntity } from '../../../../../src/domain/entities/auth/password-reset-code.entity';
 import { RefreshTokenEntity } from '../../../../../src/domain/entities/auth/refresh-token.entity';
 import {
     createMockConfirmationCodeRepository,
     createMockEmailSender,
     createMockPasswordHasher,
+    createMockPasswordResetCodeRepository,
     createMockRefreshTokenGenerator,
     createMockRefreshTokenRepository,
     createMockTokenSigner,
@@ -40,6 +42,7 @@ describe('AuthController', () => {
     const setup = () => {
         const userRepository = createMockUserRepository();
         const confirmationCodeRepository = createMockConfirmationCodeRepository();
+        const passwordResetCodeRepository = createMockPasswordResetCodeRepository();
         const refreshTokenRepository = createMockRefreshTokenRepository();
         const passwordHasher = createMockPasswordHasher();
         const tokenSigner = createMockTokenSigner();
@@ -49,6 +52,7 @@ describe('AuthController', () => {
         const controller = new AuthController({
             userRepository,
             confirmationCodeRepository,
+            passwordResetCodeRepository,
             refreshTokenRepository,
             passwordHasher,
             tokenSigner,
@@ -60,6 +64,7 @@ describe('AuthController', () => {
             controller,
             userRepository,
             confirmationCodeRepository,
+            passwordResetCodeRepository,
             refreshTokenRepository,
             passwordHasher,
             tokenSigner,
@@ -285,6 +290,77 @@ describe('AuthController', () => {
             success: true,
             status: 200,
             message: 'Sesión cerrada exitosamente',
+        });
+    });
+
+    it('forgotPassword should validate DTO and return 200', async () => {
+        const { controller, userRepository } = setup();
+
+        const resBad = createMockRes();
+        controller.forgotPassword({ body: { email: 'invalid' } } as Request, resBad);
+        expect(resBad.status).toHaveBeenCalledWith(400);
+
+        userRepository.findByEmail.mockResolvedValue(null);
+        const resOk = createMockRes();
+        controller.forgotPassword({ body: { email: 'omar@example.com' } } as Request, resOk);
+        await flushPromises();
+
+        expect(resOk.status).toHaveBeenCalledWith(200);
+        expect(resOk.json).toHaveBeenCalledWith({
+            success: true,
+            status: 200,
+            message:
+                'Si el correo está registrado, recibirás un código para restablecer tu contraseña',
+        });
+    });
+
+    it('resetPassword should validate DTO, handle errors and return 200 on success', async () => {
+        const {
+            controller,
+            userRepository,
+            passwordResetCodeRepository,
+            passwordHasher,
+            refreshTokenRepository,
+        } = setup();
+
+        const resBad = createMockRes();
+        controller.resetPassword({ body: { email: 'invalid' } } as Request, resBad);
+        expect(resBad.status).toHaveBeenCalledWith(400);
+
+        const user = makeUserEntity();
+        userRepository.findByEmail.mockResolvedValue(user);
+        passwordResetCodeRepository.findByUser.mockResolvedValue(
+            new PasswordResetCodeEntity({
+                id: 'reset-1',
+                userId: user.id,
+                code: '123456',
+                attempts: 0,
+                expiresAt: new Date(Date.now() + 60_000),
+            }),
+        );
+        passwordHasher.hash.mockResolvedValue('hashed-new');
+
+        const resOk = createMockRes();
+        controller.resetPassword(
+            {
+                body: {
+                    email: 'omar@example.com',
+                    code: '123456',
+                    newPassword: 'NewPassword1!',
+                },
+            } as Request,
+            resOk,
+        );
+        await flushPromises();
+
+        expect(userRepository.updatePassword).toHaveBeenCalledWith(user.id, 'hashed-new');
+        expect(passwordResetCodeRepository.deleteByUser).toHaveBeenCalledWith(user.id);
+        expect(refreshTokenRepository.deleteByUser).toHaveBeenCalledWith(user.id);
+        expect(resOk.status).toHaveBeenCalledWith(200);
+        expect(resOk.json).toHaveBeenCalledWith({
+            success: true,
+            status: 200,
+            message: 'Contraseña restablecida exitosamente',
         });
     });
 });
