@@ -12,4 +12,5 @@ export const envs = {
     CLOUDINARY_CLOUD_NAME: env.get('CLOUDINARY_CLOUD_NAME').default('').asString(),
     CLOUDINARY_API_KEY: env.get('CLOUDINARY_API_KEY').default('').asString(),
     CLOUDINARY_API_SECRET: env.get('CLOUDINARY_API_SECRET').default('').asString(),
+    EMAIL_DEFAULT_FROM: env.get('EMAIL_DEFAULT_FROM').required().asString(),
 };
