@@ -1,6 +1,6 @@
-import { UserSummaryEntity } from '../../entities/users';
-import { ProjectRepository, UserRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { UserSummaryEntity } from '../../entities/users/index.js';
+import { ProjectRepository, UserRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface GetCollaboratorsUseCase {
     execute(projectId: string, requesterId: string): Promise<UserSummaryEntity[]>;

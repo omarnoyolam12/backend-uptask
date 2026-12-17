@@ -1,13 +1,13 @@
 import 'dotenv/config';
 import env from 'env-var';
 import mongoose from 'mongoose';
-import { ConfirmationCodeModel } from './models/confirmation-code.model';
-import { NoteModel } from './models/note.model';
-import { PasswordResetCodeModel } from './models/password-reset-code.model';
-import { ProjectModel } from './models/project.model';
-import { RefreshTokenModel } from './models/refresh-token.model';
-import { TaskModel } from './models/task.model';
-import { UserModel } from './models/user.model';
+import { ConfirmationCodeModel } from './models/confirmation-code.model.js';
+import { NoteModel } from './models/note.model.js';
+import { PasswordResetCodeModel } from './models/password-reset-code.model.js';
+import { ProjectModel } from './models/project.model.js';
+import { RefreshTokenModel } from './models/refresh-token.model.js';
+import { TaskModel } from './models/task.model.js';
+import { UserModel } from './models/user.model.js';
 
 const MODELS = [
     UserModel,

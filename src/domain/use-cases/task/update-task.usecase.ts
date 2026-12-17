@@ -1,7 +1,7 @@
-import { UpdateTaskDto } from '../../dtos/task';
-import { TaskEntity } from '../../entities/task';
-import { TaskRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { UpdateTaskDto } from '../../dtos/task/index.js';
+import { TaskEntity } from '../../entities/task/index.js';
+import { TaskRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface UpdateTaskUseCase {
     execute(dto: UpdateTaskDto): Promise<TaskEntity>;

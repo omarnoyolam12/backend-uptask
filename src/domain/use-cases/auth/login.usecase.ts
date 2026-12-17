@@ -1,8 +1,8 @@
-import { UserRepository, RefreshTokenRepository } from '../../repositories';
-import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from '../../adapters';
-import { LoginDto } from '../../dtos/auth';
-import { UserEntity } from '../../entities/users';
-import { CustomError } from '../../errors/custom.error';
+import { UserRepository, RefreshTokenRepository } from '../../repositories/index.js';
+import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from '../../adapters/index.js';
+import { LoginDto } from '../../dtos/auth/index.js';
+import { UserEntity } from '../../entities/users/index.js';
+import { CustomError } from '../../errors/custom.error.js';
 
 export interface LoginResult {
     accessToken: string;

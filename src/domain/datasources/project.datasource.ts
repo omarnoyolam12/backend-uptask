@@ -1,5 +1,5 @@
-import { CreateProjectDto, UpdateProjectDto } from '../dtos/project';
-import { ProjectEntity } from '../entities/project';
+import { CreateProjectDto, UpdateProjectDto } from '../dtos/project/index.js';
+import { ProjectEntity } from '../entities/project/index.js';
 
 export abstract class ProjectDatasource {
     abstract create(dto: CreateProjectDto): Promise<ProjectEntity>;

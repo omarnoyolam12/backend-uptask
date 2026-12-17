@@ -1,7 +1,7 @@
 import { randomInt } from 'crypto';
-import { UserRepository, ConfirmationCodeRepository } from '../../repositories';
-import { EmailSender } from '../../adapters';
-import { ResendConfirmationDto } from '../../dtos/auth/resend-confirmation.dto';
+import { UserRepository, ConfirmationCodeRepository } from '../../repositories/index.js';
+import { EmailSender } from '../../adapters/index.js';
+import { ResendConfirmationDto } from '../../dtos/auth/resend-confirmation.dto.js';
 
 export interface ResendConfirmationUseCase {
     execute(resendConfirmationDto: ResendConfirmationDto): Promise<void>;

@@ -1,6 +1,6 @@
-import { TaskEntity } from '../../entities/task';
-import { TaskRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { TaskEntity } from '../../entities/task/index.js';
+import { TaskRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface GetTaskUseCase {
     execute(id: string, projectId: string, requesterId: string): Promise<TaskEntity>;

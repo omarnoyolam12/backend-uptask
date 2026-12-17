@@ -5,9 +5,9 @@ import {
     GetTasksDto,
     UpdateTaskDto,
     UpdateTaskStatusDto,
-} from '../../../domain/dtos/task';
-import { NoteRepository, TaskRepository } from '../../../domain/repositories';
-import { ProjectAccessService } from '../../../domain/services';
+} from '../../../domain/dtos/task/index.js';
+import { NoteRepository, TaskRepository } from '../../../domain/repositories/index.js';
+import { ProjectAccessService } from '../../../domain/services/index.js';
 import {
     CreateTask,
     DeleteTask,
@@ -15,8 +15,8 @@ import {
     GetTasks,
     UpdateTask,
     UpdateTaskStatus,
-} from '../../../domain/use-cases/task';
-import { handleError } from '../../helpers';
+} from '../../../domain/use-cases/task/index.js';
+import { handleError } from '../../helpers/index.js';
 
 interface TasksControllerDependencies {
     taskRepository: TaskRepository;

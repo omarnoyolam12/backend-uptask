@@ -1,17 +1,17 @@
 import { Router } from 'express';
 
-import { ProjectAccessService } from '../../../domain/services';
+import { ProjectAccessService } from '../../../domain/services/index.js';
 import {
     NoteMongoDatasourceImpl,
     ProjectMongoDatasourceImpl,
     TaskMongoDatasourceImpl,
-} from '../../../infrastructure/datasource/mongo';
+} from '../../../infrastructure/datasource/mongo/index.js';
 import {
     NoteRepositoryImpl,
     ProjectRepositoryImpl,
     TaskRepositoryImpl,
-} from '../../../infrastructure/repository';
-import { TasksController } from './controller';
+} from '../../../infrastructure/repository/index.js';
+import { TasksController } from './controller.js';
 
 export class TaskRoutes {
     static routes(): Router {

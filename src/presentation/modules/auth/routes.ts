@@ -5,21 +5,21 @@ import {
     ConfirmationCodeMongoDatasourceImpl,
     PasswordResetCodeMongoDatasourceImpl,
     RefreshTokenMongoDatasourceImpl,
-} from '../../../infrastructure/datasource/mongo';
+} from '../../../infrastructure/datasource/mongo/index.js';
 import {
     UserRepositoryImpl,
     ConfirmationCodeRepositoryImpl,
     PasswordResetCodeRepositoryImpl,
     RefreshTokenRepositoryImpl,
-} from '../../../infrastructure/repository';
+} from '../../../infrastructure/repository/index.js';
 import {
     PasswordHasher,
     TokenSigner,
     EmailSender,
     RefreshTokenGenerator,
-} from '../../../domain/adapters';
-import { AuthController } from './controller';
-import { createAuthRateLimiters } from '../../middlewares/rate-limit.middleware';
+} from '../../../domain/adapters/index.js';
+import { AuthController } from './controller.js';
+import { createAuthRateLimiters } from '../../middlewares/rate-limit.middleware.js';
 
 export class AuthRoutes {
     static routes(

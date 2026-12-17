@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { RefreshTokenGenerator } from '../../domain/adapters/refresh-token-generator.adapter';
+import { RefreshTokenGenerator } from '../../domain/adapters/refresh-token-generator.adapter.js';
 
 export class CryptoRefreshTokenGenerator implements RefreshTokenGenerator {
     constructor(private readonly byteLength: number = 48) {}

@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import colors from 'colors';
-import { envs } from '../../config/envs';
+import { envs } from '../../config/envs.js';
 
 interface ConnectionOptions {
     mongoUrl: string;

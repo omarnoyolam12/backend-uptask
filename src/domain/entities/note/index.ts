@@ -1,1 +1,1 @@
-export * from './note.entity';
+export * from './note.entity.js';

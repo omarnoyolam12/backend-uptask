@@ -1,7 +1,11 @@
-import { UserRepository } from '../../domain/repositories/user.repository';
-import { UserCredentialsEntity, UserEntity, UserSummaryEntity } from '../../domain/entities/users';
-import { CreateUserDto, UpdateProfileDto, SearchUserDto } from '../../domain/dtos/users';
-import { UserDatasource } from '../../domain/datasources/user.datasource';
+import { UserRepository } from '../../domain/repositories/user.repository.js';
+import {
+    UserCredentialsEntity,
+    UserEntity,
+    UserSummaryEntity,
+} from '../../domain/entities/users/index.js';
+import { CreateUserDto, UpdateProfileDto, SearchUserDto } from '../../domain/dtos/users/index.js';
+import { UserDatasource } from '../../domain/datasources/user.datasource.js';
 
 export class UserRepositoryImpl implements UserRepository {
     constructor(private readonly datasource: UserDatasource) {}

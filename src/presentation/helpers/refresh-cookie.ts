@@ -1,5 +1,5 @@
 import type { CookieOptions } from 'express';
-import { envs } from '../../config/envs';
+import { envs } from '../../config/envs.js';
 
 export const REFRESH_TOKEN_COOKIE_NAME = 'refreshToken';
 

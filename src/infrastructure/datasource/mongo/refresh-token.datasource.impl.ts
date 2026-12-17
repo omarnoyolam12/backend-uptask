@@ -1,8 +1,8 @@
 import { isValidObjectId } from 'mongoose';
-import { RefreshTokenDatasource } from '../../../domain/datasources/refresh-token.datasource';
-import { RefreshTokenModel } from '../../../data/mongo/models/refresh-token.model';
-import { RefreshTokenEntity } from '../../../domain/entities/auth/refresh-token.entity';
-import { CustomError } from '../../../domain/errors/custom.error';
+import { RefreshTokenDatasource } from '../../../domain/datasources/refresh-token.datasource.js';
+import { RefreshTokenModel } from '../../../data/mongo/models/refresh-token.model.js';
+import { RefreshTokenEntity } from '../../../domain/entities/auth/refresh-token.entity.js';
+import { CustomError } from '../../../domain/errors/custom.error.js';
 
 export class RefreshTokenMongoDatasourceImpl implements RefreshTokenDatasource {
     async save(userId: string, tokenHash: string, expiresAt: Date): Promise<RefreshTokenEntity> {

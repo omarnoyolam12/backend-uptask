@@ -1,8 +1,8 @@
-import { RemoveCollaboratorDto } from '../../dtos/project';
-import { ProjectEntity } from '../../entities/project';
-import { CustomError } from '../../errors/custom.error';
-import { ProjectRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { RemoveCollaboratorDto } from '../../dtos/project/index.js';
+import { ProjectEntity } from '../../entities/project/index.js';
+import { CustomError } from '../../errors/custom.error.js';
+import { ProjectRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface RemoveCollaboratorUseCase {
     execute(dto: RemoveCollaboratorDto): Promise<ProjectEntity>;

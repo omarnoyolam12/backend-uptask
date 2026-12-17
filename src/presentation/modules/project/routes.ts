@@ -1,19 +1,19 @@
 import { Router } from 'express';
 
-import { PasswordHasher } from '../../../domain/adapters';
+import { PasswordHasher } from '../../../domain/adapters/index.js';
 import {
     NoteMongoDatasourceImpl,
     ProjectMongoDatasourceImpl,
     TaskMongoDatasourceImpl,
     UserMongoDatasourceImpl,
-} from '../../../infrastructure/datasource/mongo';
+} from '../../../infrastructure/datasource/mongo/index.js';
 import {
     NoteRepositoryImpl,
     ProjectRepositoryImpl,
     TaskRepositoryImpl,
     UserRepositoryImpl,
-} from '../../../infrastructure/repository';
-import { ProjectsController } from './controller';
+} from '../../../infrastructure/repository/index.js';
+import { ProjectsController } from './controller.js';
 
 export class ProjectRoutes {
     static routes(passwordHasher: PasswordHasher): Router {

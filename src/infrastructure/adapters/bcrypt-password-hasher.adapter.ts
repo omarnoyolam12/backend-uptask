@@ -1,5 +1,5 @@
 import { compare, hash } from 'bcryptjs';
-import { PasswordHasher } from '../../domain/adapters/password-hasher.adapter';
+import { PasswordHasher } from '../../domain/adapters/password-hasher.adapter.js';
 
 export class BcryptPasswordHasher implements PasswordHasher {
     constructor(private readonly saltRounds: number = 12) {}

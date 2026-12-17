@@ -1,7 +1,7 @@
-import { NoteEntity } from '../../entities/note';
-import { CustomError } from '../../errors/custom.error';
-import { NoteRepository, TaskRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { NoteEntity } from '../../entities/note/index.js';
+import { CustomError } from '../../errors/custom.error.js';
+import { NoteRepository, TaskRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface GetNotesUseCase {
     execute(taskId: string, projectId: string, requesterId: string): Promise<NoteEntity[]>;

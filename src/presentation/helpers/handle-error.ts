@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import { Error as MongooseError } from 'mongoose';
-import { CustomError } from '../../domain/errors/custom.error';
+import { CustomError } from '../../domain/errors/custom.error.js';
 
 export const handleError = (res: Response, error: unknown) => {
     // 1. Errores de validación (DTOs)

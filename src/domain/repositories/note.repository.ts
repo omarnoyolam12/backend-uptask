@@ -1,5 +1,5 @@
-import { CreateNoteDto, UpdateNoteDto } from '../dtos/note';
-import { NoteEntity } from '../entities/note';
+import { CreateNoteDto, UpdateNoteDto } from '../dtos/note/index.js';
+import { NoteEntity } from '../entities/note/index.js';
 
 export abstract class NoteRepository {
     abstract create(dto: CreateNoteDto): Promise<NoteEntity>;

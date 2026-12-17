@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { normalizedEmailSchema } from '../shared/email.schema';
+import { normalizedEmailSchema } from '../shared/email.schema.js';
 
 const createUserSchema = z.object({
     name: z

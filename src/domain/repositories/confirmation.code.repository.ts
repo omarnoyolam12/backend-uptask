@@ -1,4 +1,4 @@
-import { ConfirmationCodeEntity } from '../entities/auth/confirmation-code.entity';
+import { ConfirmationCodeEntity } from '../entities/auth/confirmation-code.entity.js';
 
 export abstract class ConfirmationCodeRepository {
     abstract save(userId: string, code: string, expiresAt: Date): Promise<ConfirmationCodeEntity>;

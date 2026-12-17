@@ -1,14 +1,18 @@
 import { isValidObjectId } from 'mongoose';
-import { UserModel } from '../../../data/mongo/models/user.model';
+import { UserModel } from '../../../data/mongo/models/user.model.js';
 
-import { UserDatasource } from '../../../domain/datasources/user.datasource';
-import { CreateUserDto, SearchUserDto, UpdateProfileDto } from '../../../domain/dtos/users';
+import { UserDatasource } from '../../../domain/datasources/user.datasource.js';
+import {
+    CreateUserDto,
+    SearchUserDto,
+    UpdateProfileDto,
+} from '../../../domain/dtos/users/index.js';
 import {
     UserEntity,
     UserSummaryEntity,
     UserCredentialsEntity,
-} from '../../../domain/entities/users';
-import { CustomError } from '../../../domain/errors/custom.error';
+} from '../../../domain/entities/users/index.js';
+import { CustomError } from '../../../domain/errors/custom.error.js';
 
 export class UserMongoDatasourceImpl implements UserDatasource {
     constructor() {}

@@ -1,7 +1,7 @@
-import { ProjectDatasource } from '../../domain/datasources/project.datasource';
-import { CreateProjectDto, UpdateProjectDto } from '../../domain/dtos/project';
-import { ProjectEntity } from '../../domain/entities/project';
-import { ProjectRepository } from '../../domain/repositories';
+import { ProjectDatasource } from '../../domain/datasources/project.datasource.js';
+import { CreateProjectDto, UpdateProjectDto } from '../../domain/dtos/project/index.js';
+import { ProjectEntity } from '../../domain/entities/project/index.js';
+import { ProjectRepository } from '../../domain/repositories/index.js';
 
 export class ProjectRepositoryImpl implements ProjectRepository {
     constructor(private readonly datasource: ProjectDatasource) {}

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TaskStatus } from '../../entities/task';
+import { TaskStatus } from '../../entities/task/index.js';
 
 const getTasksSchema = z.object({
     projectId: z

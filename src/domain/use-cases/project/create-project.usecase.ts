@@ -1,6 +1,6 @@
-import { CreateProjectDto } from '../../dtos/project';
-import { ProjectEntity } from '../../entities/project';
-import { ProjectRepository } from '../../repositories';
+import { CreateProjectDto } from '../../dtos/project/index.js';
+import { ProjectEntity } from '../../entities/project/index.js';
+import { ProjectRepository } from '../../repositories/index.js';
 
 export interface CreateProjectUseCase {
     execute(dto: CreateProjectDto): Promise<ProjectEntity>;

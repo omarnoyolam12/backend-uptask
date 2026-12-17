@@ -1,5 +1,5 @@
 import { jwtVerify, SignJWT } from 'jose';
-import { AccessTokenPayload, TokenSigner } from '../../domain/adapters/token-signer.adapter';
+import { AccessTokenPayload, TokenSigner } from '../../domain/adapters/token-signer.adapter.js';
 
 export interface JoseTokenSignerOptions {
     secret: string;

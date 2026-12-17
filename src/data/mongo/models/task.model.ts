@@ -1,5 +1,5 @@
 import { HydratedDocument, Schema, Types, model } from 'mongoose';
-import { TASK_STATUS_VALUES, TaskStatus } from '../../../domain/entities/task';
+import { TASK_STATUS_VALUES, TaskStatus } from '../../../domain/entities/task/index.js';
 
 export interface ITask {
     name: string;

@@ -1,8 +1,8 @@
 import { isValidObjectId } from 'mongoose';
-import { ConfirmationCodeDatasource } from '../../../domain/datasources/confirmation-code.datasource';
-import { ConfirmationCodeModel } from '../../../data/mongo/models/confirmation-code.model';
-import { ConfirmationCodeEntity } from '../../../domain/entities/auth/confirmation-code.entity';
-import { CustomError } from '../../../domain/errors/custom.error';
+import { ConfirmationCodeDatasource } from '../../../domain/datasources/confirmation-code.datasource.js';
+import { ConfirmationCodeModel } from '../../../data/mongo/models/confirmation-code.model.js';
+import { ConfirmationCodeEntity } from '../../../domain/entities/auth/confirmation-code.entity.js';
+import { CustomError } from '../../../domain/errors/custom.error.js';
 
 export class ConfirmationCodeMongoDatasourceImpl implements ConfirmationCodeDatasource {
     async save(userId: string, code: string, expiresAt: Date): Promise<ConfirmationCodeEntity> {

@@ -1,7 +1,7 @@
-import { ImageStorage } from '../../adapters';
-import { UpdateAvatarDto } from '../../dtos/users';
-import { UserEntity } from '../../entities/users';
-import { UserRepository } from '../../repositories';
+import { ImageStorage } from '../../adapters/index.js';
+import { UpdateAvatarDto } from '../../dtos/users/index.js';
+import { UserEntity } from '../../entities/users/index.js';
+import { UserRepository } from '../../repositories/index.js';
 
 export class UploadAvatar {
     constructor(

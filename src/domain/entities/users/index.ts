@@ -1,3 +1,3 @@
-export * from './user-credentials.entity';
-export * from './user-summary.entity';
-export * from './user.entity';
+export * from './user-credentials.entity.js';
+export * from './user-summary.entity.js';
+export * from './user.entity.js';

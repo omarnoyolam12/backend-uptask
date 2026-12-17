@@ -1,3 +1,3 @@
-export * from './confirmation-code.entity';
-export * from './password-reset-code.entity';
-export * from './refresh-token.entity';
+export * from './confirmation-code.entity.js';
+export * from './password-reset-code.entity.js';
+export * from './refresh-token.entity.js';

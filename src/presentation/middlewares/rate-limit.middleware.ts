@@ -1,6 +1,6 @@
 import { rateLimit, type RateLimitRequestHandler } from 'express-rate-limit';
-import { CustomError } from '../../domain/errors/custom.error';
-import { handleError } from '../helpers/handle-error';
+import { CustomError } from '../../domain/errors/custom.error.js';
+import { handleError } from '../helpers/handle-error.js';
 
 export interface RateLimiterConfig {
     windowMs: number;
