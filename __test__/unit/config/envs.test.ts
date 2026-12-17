@@ -19,6 +19,7 @@ describe('envs', () => {
         process.env.MONGO_DBNAME = 'test_db';
         process.env.JWT_SECRET = 'secret';
         process.env.EMAIL_API_KEY = 're_key';
+        process.env.EMAIL_DEFAULT_FROM = 'test@example.com';
         process.env.FRONTEND_URL = 'http://localhost:5173///';
         process.env.CLOUDINARY_CLOUD_NAME = 'demo_cloud';
         process.env.CLOUDINARY_API_KEY = 'cloud_key';
@@ -33,6 +34,7 @@ describe('envs', () => {
             MONGO_DBNAME: 'test_db',
             JWT_SECRET: 'secret',
             EMAIL_API_KEY: 're_key',
+            EMAIL_DEFAULT_FROM: 'test@example.com',
             FRONTEND_URL: 'http://localhost:5173',
             CLOUDINARY_CLOUD_NAME: 'demo_cloud',
             CLOUDINARY_API_KEY: 'cloud_key',

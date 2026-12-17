@@ -21,10 +21,8 @@ export class AppRoutes {
         // *Adaptadores-----------------------------------------
         const emailSender = new ResendEmailSender({
             apiKey: envs.EMAIL_API_KEY,
-            from: 'UpTask <onboarding@resend.dev>',
-            ...(envs.NODE_ENV !== 'production'
-                ? { devRedirectTo: 'omar.noyolam12@gmail.com' }
-                : {}),
+            from: 'UpTask <no-reply@omarnoyola.com>',
+            ...(envs.NODE_ENV !== 'production' ? { devRedirectTo: envs.EMAIL_DEFAULT_FROM } : {}),
         });
         const passwordHasher = new BcryptPasswordHasher();
         const tokenSigner = new JoseTokenSigner({ secret: envs.JWT_SECRET });
