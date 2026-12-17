@@ -3,9 +3,9 @@ import { NextFunction, Request, Response } from 'express';
 import {
     ALLOWED_AVATAR_MIME_TYPES,
     MAX_AVATAR_SIZE_BYTES,
-} from '../../domain/constants/avatar.constants';
-import { CustomError } from '../../domain/errors/custom.error';
-import { handleError } from '../helpers/handle-error';
+} from '../../domain/constants/avatar.constants.js';
+import { CustomError } from '../../domain/errors/custom.error.js';
+import { handleError } from '../helpers/handle-error.js';
 
 declare global {
     // eslint-disable-next-line @typescript-eslint/no-namespace

@@ -1,10 +1,15 @@
 import { Request, Response } from 'express';
 
-import { CreateNoteDto, DeleteNoteDto, UpdateNoteDto } from '../../../domain/dtos/note';
-import { NoteRepository, TaskRepository } from '../../../domain/repositories';
-import { ProjectAccessService } from '../../../domain/services';
-import { CreateNote, DeleteNote, GetNotes, UpdateNote } from '../../../domain/use-cases/note';
-import { handleError } from '../../helpers';
+import { CreateNoteDto, DeleteNoteDto, UpdateNoteDto } from '../../../domain/dtos/note/index.js';
+import { NoteRepository, TaskRepository } from '../../../domain/repositories/index.js';
+import { ProjectAccessService } from '../../../domain/services/index.js';
+import {
+    CreateNote,
+    DeleteNote,
+    GetNotes,
+    UpdateNote,
+} from '../../../domain/use-cases/note/index.js';
+import { handleError } from '../../helpers/index.js';
 
 interface NotesControllerDependencies {
     noteRepository: NoteRepository;

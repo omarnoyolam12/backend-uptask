@@ -1,5 +1,5 @@
-import { CustomError } from '../../errors/custom.error';
-import { extractId } from '../../helpers';
+import { CustomError } from '../../errors/custom.error.js';
+import { extractId } from '../../helpers/index.js';
 
 export interface RefreshTokenEntityOptions {
     id: string;

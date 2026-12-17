@@ -1,6 +1,6 @@
-import { RefreshTokenDatasource } from '../../domain/datasources/refresh-token.datasource';
-import { RefreshTokenEntity } from '../../domain/entities/auth/refresh-token.entity';
-import { RefreshTokenRepository } from '../../domain/repositories/refresh-token.repository';
+import { RefreshTokenDatasource } from '../../domain/datasources/refresh-token.datasource.js';
+import { RefreshTokenEntity } from '../../domain/entities/auth/refresh-token.entity.js';
+import { RefreshTokenRepository } from '../../domain/repositories/refresh-token.repository.js';
 
 export class RefreshTokenRepositoryImpl implements RefreshTokenRepository {
     constructor(private readonly datasource: RefreshTokenDatasource) {}

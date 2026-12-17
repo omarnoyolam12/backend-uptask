@@ -1,6 +1,6 @@
-import { UserRepository, ConfirmationCodeRepository } from '../../repositories';
-import { ConfirmAccountDto } from '../../dtos/auth/confirm-account.dto';
-import { CustomError } from '../../errors/custom.error';
+import { UserRepository, ConfirmationCodeRepository } from '../../repositories/index.js';
+import { ConfirmAccountDto } from '../../dtos/auth/confirm-account.dto.js';
+import { CustomError } from '../../errors/custom.error.js';
 
 export interface ConfirmAccountUseCase {
     execute(confirmAccountDto: ConfirmAccountDto): Promise<void>;

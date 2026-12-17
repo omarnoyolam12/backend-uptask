@@ -1,6 +1,6 @@
-import { CustomError } from '../../errors/custom.error';
-import { extractId } from '../../helpers';
-import { UserSummaryEntity } from '../users';
+import { CustomError } from '../../errors/custom.error.js';
+import { extractId } from '../../helpers/index.js';
+import { UserSummaryEntity } from '../users/index.js';
 
 export interface NoteEntityOptions {
     id: string;

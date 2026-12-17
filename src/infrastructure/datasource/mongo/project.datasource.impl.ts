@@ -1,9 +1,9 @@
 import { isValidObjectId } from 'mongoose';
-import { ProjectModel } from '../../../data/mongo/models/project.model';
-import { ProjectDatasource } from '../../../domain/datasources/project.datasource';
-import { CreateProjectDto, UpdateProjectDto } from '../../../domain/dtos/project';
-import { ProjectEntity } from '../../../domain/entities/project';
-import { CustomError } from '../../../domain/errors/custom.error';
+import { ProjectModel } from '../../../data/mongo/models/project.model.js';
+import { ProjectDatasource } from '../../../domain/datasources/project.datasource.js';
+import { CreateProjectDto, UpdateProjectDto } from '../../../domain/dtos/project/index.js';
+import { ProjectEntity } from '../../../domain/entities/project/index.js';
+import { CustomError } from '../../../domain/errors/custom.error.js';
 
 export class ProjectMongoDatasourceImpl implements ProjectDatasource {
     async create(dto: CreateProjectDto): Promise<ProjectEntity> {

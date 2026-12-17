@@ -1,8 +1,8 @@
-import { UserRepository, RefreshTokenRepository } from '../../repositories';
-import { RefreshTokenGenerator, TokenSigner } from '../../adapters';
-import { RefreshSessionDto } from '../../dtos/auth/refresh-session.dto';
-import { UserEntity } from '../../entities/users';
-import { CustomError } from '../../errors/custom.error';
+import { UserRepository, RefreshTokenRepository } from '../../repositories/index.js';
+import { RefreshTokenGenerator, TokenSigner } from '../../adapters/index.js';
+import { RefreshSessionDto } from '../../dtos/auth/refresh-session.dto.js';
+import { UserEntity } from '../../entities/users/index.js';
+import { CustomError } from '../../errors/custom.error.js';
 
 export interface RefreshSessionResult {
     accessToken: string;

@@ -1,19 +1,19 @@
 import { Request, Response } from 'express';
 
-import { PasswordHasher } from '../../../domain/adapters';
+import { PasswordHasher } from '../../../domain/adapters/index.js';
 import {
     AddCollaboratorDto,
     CreateProjectDto,
     DeleteProjectDto,
     RemoveCollaboratorDto,
     UpdateProjectDto,
-} from '../../../domain/dtos/project';
+} from '../../../domain/dtos/project/index.js';
 import {
     NoteRepository,
     ProjectRepository,
     TaskRepository,
     UserRepository,
-} from '../../../domain/repositories';
+} from '../../../domain/repositories/index.js';
 import {
     AddCollaborator,
     CreateProject,
@@ -23,8 +23,8 @@ import {
     GetProject,
     RemoveCollaborator,
     UpdateProject,
-} from '../../../domain/use-cases/project';
-import { handleError } from '../../helpers';
+} from '../../../domain/use-cases/project/index.js';
+import { handleError } from '../../helpers/index.js';
 
 interface ProjectsControllerDependencies {
     projectRepository: ProjectRepository;

@@ -5,14 +5,14 @@ import {
     ResendEmailSender,
     CryptoRefreshTokenGenerator,
     CloudinaryImageStorage,
-} from '../infrastructure/adapters';
-import { AuthMiddleware } from './middlewares/auth.middleware';
-import { UserRoutes } from './modules/user/routes';
-import { AuthRoutes } from './modules/auth/routes';
-import { ProjectRoutes } from './modules/project/routes';
-import { TaskRoutes } from './modules/task/routes';
-import { NoteRoutes } from './modules/note/routes';
-import { envs } from '../config/envs';
+} from '../infrastructure/adapters/index.js';
+import { AuthMiddleware } from './middlewares/auth.middleware.js';
+import { UserRoutes } from './modules/user/routes.js';
+import { AuthRoutes } from './modules/auth/routes.js';
+import { ProjectRoutes } from './modules/project/routes.js';
+import { TaskRoutes } from './modules/task/routes.js';
+import { NoteRoutes } from './modules/note/routes.js';
+import { envs } from '../config/envs.js';
 
 export class AppRoutes {
     static get routes(): Router {

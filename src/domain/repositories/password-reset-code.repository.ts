@@ -1,4 +1,4 @@
-import { PasswordResetCodeEntity } from '../entities/auth/password-reset-code.entity';
+import { PasswordResetCodeEntity } from '../entities/auth/password-reset-code.entity.js';
 
 export abstract class PasswordResetCodeRepository {
     abstract save(userId: string, code: string, expiresAt: Date): Promise<PasswordResetCodeEntity>;

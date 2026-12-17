@@ -1,14 +1,14 @@
-import { PasswordHasher } from '../../adapters';
-import { DeleteProjectDto } from '../../dtos/project';
-import { ProjectEntity } from '../../entities/project';
-import { CustomError } from '../../errors/custom.error';
+import { PasswordHasher } from '../../adapters/index.js';
+import { DeleteProjectDto } from '../../dtos/project/index.js';
+import { ProjectEntity } from '../../entities/project/index.js';
+import { CustomError } from '../../errors/custom.error.js';
 import {
     NoteRepository,
     ProjectRepository,
     TaskRepository,
     UserRepository,
-} from '../../repositories';
-import { ProjectAccessService } from '../../services';
+} from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface DeleteProjectUseCase {
     execute(dto: DeleteProjectDto): Promise<ProjectEntity>;

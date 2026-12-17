@@ -1,4 +1,4 @@
-import { RefreshTokenEntity } from '../entities/auth/refresh-token.entity';
+import { RefreshTokenEntity } from '../entities/auth/refresh-token.entity.js';
 
 export abstract class RefreshTokenDatasource {
     abstract save(userId: string, tokenHash: string, expiresAt: Date): Promise<RefreshTokenEntity>;

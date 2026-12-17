@@ -1,6 +1,6 @@
-import { PasswordResetCodeDatasource } from '../../domain/datasources/password-reset-code.datasource';
-import { PasswordResetCodeEntity } from '../../domain/entities/auth/password-reset-code.entity';
-import { PasswordResetCodeRepository } from '../../domain/repositories/password-reset-code.repository';
+import { PasswordResetCodeDatasource } from '../../domain/datasources/password-reset-code.datasource.js';
+import { PasswordResetCodeEntity } from '../../domain/entities/auth/password-reset-code.entity.js';
+import { PasswordResetCodeRepository } from '../../domain/repositories/password-reset-code.repository.js';
 
 export class PasswordResetCodeRepositoryImpl implements PasswordResetCodeRepository {
     constructor(private readonly datasource: PasswordResetCodeDatasource) {}

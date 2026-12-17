@@ -1,5 +1,5 @@
-import { CreateUserDto, UpdateProfileDto, SearchUserDto } from '../dtos/users';
-import { UserCredentialsEntity, UserEntity, UserSummaryEntity } from '../entities/users';
+import { CreateUserDto, UpdateProfileDto, SearchUserDto } from '../dtos/users/index.js';
+import { UserCredentialsEntity, UserEntity, UserSummaryEntity } from '../entities/users/index.js';
 
 export abstract class UserDatasource {
     abstract create(dto: CreateUserDto): Promise<UserEntity>;

@@ -1,7 +1,7 @@
-import { NoteDatasource } from '../../domain/datasources/note.datasource';
-import { CreateNoteDto, UpdateNoteDto } from '../../domain/dtos/note';
-import { NoteEntity } from '../../domain/entities/note';
-import { NoteRepository } from '../../domain/repositories';
+import { NoteDatasource } from '../../domain/datasources/note.datasource.js';
+import { CreateNoteDto, UpdateNoteDto } from '../../domain/dtos/note/index.js';
+import { NoteEntity } from '../../domain/entities/note/index.js';
+import { NoteRepository } from '../../domain/repositories/index.js';
 
 export class NoteRepositoryImpl implements NoteRepository {
     constructor(private readonly datasource: NoteDatasource) {}

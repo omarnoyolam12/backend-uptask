@@ -1,9 +1,9 @@
 import { isValidObjectId } from 'mongoose';
-import { NoteModel } from '../../../data/mongo/models/note.model';
-import { NoteDatasource } from '../../../domain/datasources/note.datasource';
-import { CreateNoteDto, UpdateNoteDto } from '../../../domain/dtos/note';
-import { NoteEntity } from '../../../domain/entities/note';
-import { CustomError } from '../../../domain/errors/custom.error';
+import { NoteModel } from '../../../data/mongo/models/note.model.js';
+import { NoteDatasource } from '../../../domain/datasources/note.datasource.js';
+import { CreateNoteDto, UpdateNoteDto } from '../../../domain/dtos/note/index.js';
+import { NoteEntity } from '../../../domain/entities/note/index.js';
+import { CustomError } from '../../../domain/errors/custom.error.js';
 
 const AUTHOR_SELECT = 'name username avatarUrl';
 

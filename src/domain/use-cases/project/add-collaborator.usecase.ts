@@ -1,8 +1,8 @@
-import { AddCollaboratorDto } from '../../dtos/project';
-import { ProjectEntity } from '../../entities/project';
-import { CustomError } from '../../errors/custom.error';
-import { ProjectRepository, UserRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { AddCollaboratorDto } from '../../dtos/project/index.js';
+import { ProjectEntity } from '../../entities/project/index.js';
+import { CustomError } from '../../errors/custom.error.js';
+import { ProjectRepository, UserRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface AddCollaboratorUseCase {
     execute(dto: AddCollaboratorDto): Promise<ProjectEntity>;

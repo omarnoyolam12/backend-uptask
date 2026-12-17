@@ -1,1 +1,1 @@
-export * from './extract-id';
+export * from './extract-id.js';

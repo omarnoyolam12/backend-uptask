@@ -1,7 +1,7 @@
 import { randomInt } from 'crypto';
-import { EmailSender } from '../../adapters';
-import { ForgotPasswordDto } from '../../dtos/auth/forgot-password.dto';
-import { PasswordResetCodeRepository, UserRepository } from '../../repositories';
+import { EmailSender } from '../../adapters/index.js';
+import { ForgotPasswordDto } from '../../dtos/auth/forgot-password.dto.js';
+import { PasswordResetCodeRepository, UserRepository } from '../../repositories/index.js';
 
 const PASSWORD_RESET_TTL_MS = 15 * 60 * 1000;
 

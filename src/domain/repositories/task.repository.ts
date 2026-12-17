@@ -1,5 +1,5 @@
-import { CreateTaskDto, UpdateTaskDto, UpdateTaskStatusDto } from '../dtos/task';
-import { TaskEntity, TaskStatus } from '../entities/task';
+import { CreateTaskDto, UpdateTaskDto, UpdateTaskStatusDto } from '../dtos/task/index.js';
+import { TaskEntity, TaskStatus } from '../entities/task/index.js';
 
 export abstract class TaskRepository {
     abstract create(dto: CreateTaskDto): Promise<TaskEntity>;

@@ -1,7 +1,7 @@
-import { UpdateProjectDto } from '../../dtos/project';
-import { ProjectEntity } from '../../entities/project';
-import { ProjectRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { UpdateProjectDto } from '../../dtos/project/index.js';
+import { ProjectEntity } from '../../entities/project/index.js';
+import { ProjectRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface UpdateProjectUseCase {
     execute(dto: UpdateProjectDto): Promise<ProjectEntity>;

@@ -1,5 +1,5 @@
-import { ProjectEntity } from '../../entities/project';
-import { ProjectRepository } from '../../repositories';
+import { ProjectEntity } from '../../entities/project/index.js';
+import { ProjectRepository } from '../../repositories/index.js';
 
 export interface GetMyProjectsUseCase {
     execute(userId: string): Promise<ProjectEntity[]>;

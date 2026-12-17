@@ -1,6 +1,6 @@
 import { v2 as cloudinary } from 'cloudinary';
-import { ImageStorage, UploadImageOptions } from '../../domain/adapters/image-storage.adapter';
-import { CustomError } from '../../domain/errors/custom.error';
+import { ImageStorage, UploadImageOptions } from '../../domain/adapters/image-storage.adapter.js';
+import { CustomError } from '../../domain/errors/custom.error.js';
 
 export interface CloudinaryImageStorageOptions {
     cloudName: string;

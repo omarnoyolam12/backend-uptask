@@ -1,8 +1,8 @@
 import { Resend } from 'resend';
-import { EmailSender, SendEmailOptions } from '../../domain/adapters/email-sender.adapter';
-import { confirmationCodeTemplate } from '../email/templates/confirmation-code.template';
-import { passwordResetCodeTemplate } from '../email/templates/password-reset-code.template';
-import { resendConfirmationCodeTemplate } from '../email/templates/resend-confirmation-code.template';
+import { EmailSender, SendEmailOptions } from '../../domain/adapters/email-sender.adapter.js';
+import { confirmationCodeTemplate } from '../email/templates/confirmation-code.template.js';
+import { passwordResetCodeTemplate } from '../email/templates/password-reset-code.template.js';
+import { resendConfirmationCodeTemplate } from '../email/templates/resend-confirmation-code.template.js';
 
 export interface ResendEmailSenderOptions {
     apiKey: string;

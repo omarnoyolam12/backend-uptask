@@ -1,9 +1,9 @@
 import { randomInt } from 'crypto';
-import { UserRepository, ConfirmationCodeRepository } from '../../repositories';
-import { PasswordHasher, EmailSender } from '../../adapters';
-import { RegisterDto } from '../../dtos/auth/register.dto';
-import { UserEntity } from '../../entities/users';
-import { CustomError } from '../../errors/custom.error';
+import { UserRepository, ConfirmationCodeRepository } from '../../repositories/index.js';
+import { PasswordHasher, EmailSender } from '../../adapters/index.js';
+import { RegisterDto } from '../../dtos/auth/register.dto.js';
+import { UserEntity } from '../../entities/users/index.js';
+import { CustomError } from '../../errors/custom.error.js';
 
 export interface RegisterUseCase {
     execute(registerDto: RegisterDto): Promise<UserEntity>;

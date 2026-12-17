@@ -5,7 +5,7 @@ import {
     ConfirmationCodeRepository,
     PasswordResetCodeRepository,
     RefreshTokenRepository,
-} from '../../../domain/repositories';
+} from '../../../domain/repositories/index.js';
 import {
     RegisterDto,
     ConfirmAccountDto,
@@ -15,7 +15,7 @@ import {
     LogoutDto,
     ForgotPasswordDto,
     ResetPasswordDto,
-} from '../../../domain/dtos/auth';
+} from '../../../domain/dtos/auth/index.js';
 import {
     Register,
     ConfirmAccount,
@@ -25,14 +25,18 @@ import {
     Logout,
     RequestPasswordReset,
     ResetPassword,
-} from '../../../domain/use-cases/auth';
+} from '../../../domain/use-cases/auth/index.js';
 import {
     PasswordHasher,
     EmailSender,
     TokenSigner,
     RefreshTokenGenerator,
-} from '../../../domain/adapters';
-import { handleError, REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions } from '../../helpers';
+} from '../../../domain/adapters/index.js';
+import {
+    handleError,
+    REFRESH_TOKEN_COOKIE_NAME,
+    refreshTokenCookieOptions,
+} from '../../helpers/index.js';
 
 interface AuthControllerDependecies {
     userRepository: UserRepository;

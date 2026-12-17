@@ -1,6 +1,6 @@
-import { CustomError } from '../../errors/custom.error';
-import { extractId } from '../../helpers';
-import { TASK_STATUS_VALUES, TaskStatus } from './task-status';
+import { CustomError } from '../../errors/custom.error.js';
+import { extractId } from '../../helpers/index.js';
+import { TASK_STATUS_VALUES, TaskStatus } from './task-status.js';
 
 export interface TaskEntityOptions {
     id: string;

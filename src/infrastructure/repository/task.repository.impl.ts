@@ -1,7 +1,7 @@
-import { TaskDatasource } from '../../domain/datasources/task.datasource';
-import { CreateTaskDto, UpdateTaskDto, UpdateTaskStatusDto } from '../../domain/dtos/task';
-import { TaskEntity, TaskStatus } from '../../domain/entities/task';
-import { TaskRepository } from '../../domain/repositories';
+import { TaskDatasource } from '../../domain/datasources/task.datasource.js';
+import { CreateTaskDto, UpdateTaskDto, UpdateTaskStatusDto } from '../../domain/dtos/task/index.js';
+import { TaskEntity, TaskStatus } from '../../domain/entities/task/index.js';
+import { TaskRepository } from '../../domain/repositories/index.js';
 
 export class TaskRepositoryImpl implements TaskRepository {
     constructor(private readonly datasource: TaskDatasource) {}

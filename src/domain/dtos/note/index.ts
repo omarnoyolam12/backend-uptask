@@ -1,3 +1,3 @@
-export * from './create-note.dto';
-export * from './update-note.dto';
-export * from './delete-note.dto';
+export * from './create-note.dto.js';
+export * from './update-note.dto.js';
+export * from './delete-note.dto.js';

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
-import { TokenSigner } from '../../domain/adapters';
-import { handleError } from '../helpers/handle-error';
+import { TokenSigner } from '../../domain/adapters/index.js';
+import { handleError } from '../helpers/handle-error.js';
 
 declare global {
     // eslint-disable-next-line @typescript-eslint/no-namespace

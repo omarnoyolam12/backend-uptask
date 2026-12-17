@@ -1,7 +1,7 @@
-import { Server } from './presentation/server';
-import { envs } from './config/envs';
-import { MongoDatabase } from './data/mongo/mongo.database';
-import { AppRoutes } from './presentation/routes';
+import { Server } from './presentation/server.js';
+import { envs } from './config/envs.js';
+import { MongoDatabase } from './data/mongo/mongo.database.js';
+import { AppRoutes } from './presentation/routes.js';
 
 (() => {
     main();

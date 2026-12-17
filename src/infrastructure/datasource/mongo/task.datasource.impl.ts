@@ -1,9 +1,13 @@
 import { isValidObjectId } from 'mongoose';
-import { TaskModel } from '../../../data/mongo/models/task.model';
-import { TaskDatasource } from '../../../domain/datasources/task.datasource';
-import { CreateTaskDto, UpdateTaskDto, UpdateTaskStatusDto } from '../../../domain/dtos/task';
-import { TaskEntity, TaskStatus } from '../../../domain/entities/task';
-import { CustomError } from '../../../domain/errors/custom.error';
+import { TaskModel } from '../../../data/mongo/models/task.model.js';
+import { TaskDatasource } from '../../../domain/datasources/task.datasource.js';
+import {
+    CreateTaskDto,
+    UpdateTaskDto,
+    UpdateTaskStatusDto,
+} from '../../../domain/dtos/task/index.js';
+import { TaskEntity, TaskStatus } from '../../../domain/entities/task/index.js';
+import { CustomError } from '../../../domain/errors/custom.error.js';
 
 export class TaskMongoDatasourceImpl implements TaskDatasource {
     async create(dto: CreateTaskDto): Promise<TaskEntity> {

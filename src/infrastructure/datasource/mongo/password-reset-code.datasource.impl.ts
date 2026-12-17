@@ -1,8 +1,8 @@
 import { isValidObjectId } from 'mongoose';
-import { PasswordResetCodeModel } from '../../../data/mongo/models/password-reset-code.model';
-import { PasswordResetCodeDatasource } from '../../../domain/datasources/password-reset-code.datasource';
-import { PasswordResetCodeEntity } from '../../../domain/entities/auth/password-reset-code.entity';
-import { CustomError } from '../../../domain/errors/custom.error';
+import { PasswordResetCodeModel } from '../../../data/mongo/models/password-reset-code.model.js';
+import { PasswordResetCodeDatasource } from '../../../domain/datasources/password-reset-code.datasource.js';
+import { PasswordResetCodeEntity } from '../../../domain/entities/auth/password-reset-code.entity.js';
+import { CustomError } from '../../../domain/errors/custom.error.js';
 
 export class PasswordResetCodeMongoDatasourceImpl implements PasswordResetCodeDatasource {
     async save(userId: string, code: string, expiresAt: Date): Promise<PasswordResetCodeEntity> {

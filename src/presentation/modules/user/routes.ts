@@ -3,17 +3,20 @@ import { Router } from 'express';
 import {
     UserMongoDatasourceImpl,
     RefreshTokenMongoDatasourceImpl,
-} from '../../../infrastructure/datasource/mongo';
-import { UserRepositoryImpl, RefreshTokenRepositoryImpl } from '../../../infrastructure/repository';
-import { UserController } from './controller';
+} from '../../../infrastructure/datasource/mongo/index.js';
+import {
+    UserRepositoryImpl,
+    RefreshTokenRepositoryImpl,
+} from '../../../infrastructure/repository/index.js';
+import { UserController } from './controller.js';
 import {
     PasswordHasher,
     TokenSigner,
     RefreshTokenGenerator,
     ImageStorage,
-} from '../../../domain/adapters';
-import { uploadAvatarMiddleware } from '../../middlewares/upload.middleware';
-import { createUserRateLimiters } from '../../middlewares/rate-limit.middleware';
+} from '../../../domain/adapters/index.js';
+import { uploadAvatarMiddleware } from '../../middlewares/upload.middleware.js';
+import { createUserRateLimiters } from '../../middlewares/rate-limit.middleware.js';
 
 export class UserRoutes {
     static routes(

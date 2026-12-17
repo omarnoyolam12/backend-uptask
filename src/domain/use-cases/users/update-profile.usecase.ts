@@ -1,8 +1,8 @@
-import { UserRepository } from '../../repositories';
-import { PasswordHasher } from '../../adapters';
-import { UpdateProfileDto } from '../../dtos/users';
-import { UserEntity } from '../../entities/users';
-import { CustomError } from '../../errors/custom.error';
+import { UserRepository } from '../../repositories/index.js';
+import { PasswordHasher } from '../../adapters/index.js';
+import { UpdateProfileDto } from '../../dtos/users/index.js';
+import { UserEntity } from '../../entities/users/index.js';
+import { CustomError } from '../../errors/custom.error.js';
 
 export interface UpdateProfileUseCase {
     execute(updateProfileDto: UpdateProfileDto): Promise<UserEntity>;

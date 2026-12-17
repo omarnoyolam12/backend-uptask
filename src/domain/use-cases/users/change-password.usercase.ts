@@ -1,7 +1,7 @@
-import { UserRepository, RefreshTokenRepository } from '../../repositories';
-import { ChangePasswordDto } from '../../dtos/users';
-import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from '../../adapters';
-import { CustomError } from '../../errors/custom.error';
+import { UserRepository, RefreshTokenRepository } from '../../repositories/index.js';
+import { ChangePasswordDto } from '../../dtos/users/index.js';
+import { PasswordHasher, TokenSigner, RefreshTokenGenerator } from '../../adapters/index.js';
+import { CustomError } from '../../errors/custom.error.js';
 
 export interface ChangePasswordResult {
     accessToken: string;

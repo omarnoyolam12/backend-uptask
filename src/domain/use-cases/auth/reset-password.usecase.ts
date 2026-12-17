@@ -1,11 +1,11 @@
-import { PasswordHasher } from '../../adapters';
-import { ResetPasswordDto } from '../../dtos/auth/reset-password.dto';
-import { CustomError } from '../../errors/custom.error';
+import { PasswordHasher } from '../../adapters/index.js';
+import { ResetPasswordDto } from '../../dtos/auth/reset-password.dto.js';
+import { CustomError } from '../../errors/custom.error.js';
 import {
     PasswordResetCodeRepository,
     RefreshTokenRepository,
     UserRepository,
-} from '../../repositories';
+} from '../../repositories/index.js';
 
 export interface ResetPasswordUseCase {
     execute(resetPasswordDto: ResetPasswordDto): Promise<void>;

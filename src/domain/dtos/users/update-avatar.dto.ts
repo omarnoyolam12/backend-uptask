@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { ALLOWED_AVATAR_MIME_TYPES, MAX_AVATAR_SIZE_BYTES } from '../../constants/avatar.constants';
+import {
+    ALLOWED_AVATAR_MIME_TYPES,
+    MAX_AVATAR_SIZE_BYTES,
+} from '../../constants/avatar.constants.js';
 
 export interface AvatarFileInput {
     buffer: Buffer;

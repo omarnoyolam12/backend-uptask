@@ -1,6 +1,6 @@
-import { ProjectEntity } from '../../entities/project';
-import { ProjectRepository } from '../../repositories';
-import { ProjectAccessService } from '../../services';
+import { ProjectEntity } from '../../entities/project/index.js';
+import { ProjectRepository } from '../../repositories/index.js';
+import { ProjectAccessService } from '../../services/index.js';
 
 export interface GetProjectUseCase {
     execute(projectId: string, requesterId: string): Promise<ProjectEntity>;

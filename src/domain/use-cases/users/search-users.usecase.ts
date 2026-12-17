@@ -1,6 +1,6 @@
-import { UserRepository } from '../../repositories';
-import { SearchUserDto } from '../../dtos/users';
-import { UserSummaryEntity } from '../../entities/users';
+import { UserRepository } from '../../repositories/index.js';
+import { SearchUserDto } from '../../dtos/users/index.js';
+import { UserSummaryEntity } from '../../entities/users/index.js';
 
 export interface SearchUsersUseCase {
     execute(searchUserDto: SearchUserDto): Promise<UserSummaryEntity>;

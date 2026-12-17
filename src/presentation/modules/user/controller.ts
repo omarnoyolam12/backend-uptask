@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 
-import { UserRepository, RefreshTokenRepository } from '../../../domain/repositories';
+import { UserRepository, RefreshTokenRepository } from '../../../domain/repositories/index.js';
 import {
     SearchUserDto,
     UpdateProfileDto,
     ChangePasswordDto,
     UpdateAvatarDto,
-} from '../../../domain/dtos/users';
+} from '../../../domain/dtos/users/index.js';
 import {
     GetProfile,
     UpdateProfile,
@@ -14,15 +14,15 @@ import {
     ChangePassword,
     UploadAvatar,
     DeleteAvatar,
-} from '../../../domain/use-cases/users';
+} from '../../../domain/use-cases/users/index.js';
 import {
     PasswordHasher,
     TokenSigner,
     RefreshTokenGenerator,
     ImageStorage,
-} from '../../../domain/adapters';
-import { handleError } from '../../helpers/handle-error';
-import { REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions } from '../../helpers';
+} from '../../../domain/adapters/index.js';
+import { handleError } from '../../helpers/handle-error.js';
+import { REFRESH_TOKEN_COOKIE_NAME, refreshTokenCookieOptions } from '../../helpers/index.js';
 
 interface UserControllerDependencies {
     userRepository: UserRepository;

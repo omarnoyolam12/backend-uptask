@@ -1,6 +1,6 @@
-import { ProjectEntity } from '../entities/project';
-import { CustomError } from '../errors/custom.error';
-import { ProjectRepository } from '../repositories';
+import { ProjectEntity } from '../entities/project/index.js';
+import { CustomError } from '../errors/custom.error.js';
+import { ProjectRepository } from '../repositories/index.js';
 
 export class ProjectAccessService {
     constructor(private readonly projectRepository: ProjectRepository) {}

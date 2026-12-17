@@ -1,2 +1,2 @@
-export * from './task-status';
-export * from './task.entity';
+export * from './task-status.js';
+export * from './task.entity.js';

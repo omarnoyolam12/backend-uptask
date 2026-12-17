@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createOptionalDateSchema } from '../shared/date.schema';
+import { createOptionalDateSchema } from '../shared/date.schema.js';
 
 const createProjectSchema = z.object({
     managerId: z
