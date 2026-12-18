@@ -8,6 +8,7 @@
         "build": "tsc",
         "start": "node dist/app.js",
         "db:sync-indexes": "tsx src/data/mongo/sync-indexes.ts",
+        "db:seed-demo": "tsx src/data/mongo/seed-demo.ts",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "format": "prettier --write .",
