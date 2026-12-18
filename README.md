@@ -1,6 +1,6 @@
 # UpTask — Backend
 
-API REST para **UpTask**, un administrador de proyectos colaborativo construido con Node.js, Express y MongoDB bajo una arquitectura limpia orientada al dominio (DDD simplificado). Da servicio al [frontend de UpTask](../frontend) hecho en React.
+API REST para **UpTask**, un administrador de proyectos colaborativo construido con Node.js, Express y MongoDB bajo una arquitectura limpia orientada al dominio (DDD simplificado). Da servicio al [fontend-uptask](https://github.com/omarnoyolam12/frontend-uptask) hecho en React.
 
 ## Vista general
 
